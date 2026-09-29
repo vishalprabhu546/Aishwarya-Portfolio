@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aishwarya Acharya | Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+
+    <!-- 1. Minimal loading preloader screen -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-monogram" data-profile="name">Aishwarya Acharya</div>
+        </div>
+    </div>
+
+    <!-- 2. Header Navigation -->
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Aishwarya Acharya Home"><img src="assets/images/logo.png" alt="Aishwarya Acharya Logo"></a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="flexibility.html" class="nav-link">Flexibility</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu -->
+    <div class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" class="mobile-nav-link active">Home</a></li>
+            <li><a href="portfolio.html" class="mobile-nav-link">Portfolio</a></li>
+            <li><a href="flexibility.html" class="mobile-nav-link">Flexibility</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- 3. Full-Screen Hero Section -->
+    <header class="hero">
+        <div class="hero-bg">
+            <!-- Responsive picture wrapper to support responsive crops & art direction -->
+            <picture>
+                <source media="(min-width: 1201px)" srcset="assets/images/aish_01_hero.jpg">
+                <source media="(min-width: 768px) and (max-width: 1200px)" srcset="assets/images/aish_01_hero.jpg">
+                <source media="(max-width: 767px)" srcset="assets/images/aish_01_hero.jpg">
+                <img src="assets/images/aish_01_hero.jpg" alt="Aishwarya Acharya Portrait Cover" class="lazy-fade is-visible" loading="eager">
+            </picture>
+            
+            <!-- Future video implementation placeholder:
+            <video autoplay muted loop playsinline class="lazy-fade is-visible" src="assets/videos/hero-cinematic.mp4"></video>
+            -->
+        </div>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="display-lg hero-title" data-profile="name">AISHWARYA ACHARYA</h1>
+            <p class="hero-subtitle" data-profile="subtitle">EDITORIAL MODEL • MOVEMENT • FLEXIBILITY • ELEGANCE</p>
+            
+            <div class="hero-actions lazy-fade delay-200">
+                <a href="portfolio.html" class="btn btn-primary">View Portfolio</a>
+                <a href="contact.html" class="btn btn-outline">Contact</a>
+            </div>
+        </div>
+        
+        <div class="hero-scroll-indicator lazy-fade delay-400">
+            <span class="hero-scroll-text">Scroll</span>
+            <div class="hero-scroll-line" aria-hidden="true"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 4. Narrative Introduction Section -->
+        <section class="container section-padding" aria-label="Introduction Statement">
+            <div class="editorial-grid" style="align-items: center;">
+                <!-- Left Side: Curated Portrait Image -->
+                <div class="col-6 lazy-fade">
+                    <div class="img-container aspect-3-4" style="border: 1px solid var(--border-color); margin-bottom: 16px;">
+                        <img src="assets/images/aish.jpg" alt="Aishwarya Acharya Physical Tension Study" class="grayscale-hover" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.625rem; display: block; margin-top: 12px; letter-spacing: 0.15em;">
+                        Plate 01 — Spatial Dialogue
+                    </span>
+                </div>
+                
+                <!-- Right Side: Luxury Editorial Quote -->
+                <div class="col-5 col-start-8 lazy-fade delay-200" style="display: flex; flex-direction: column; justify-content: center;">
+                    <span class="label-caps" style="color: var(--text-muted); display: block; margin-bottom: 16px; letter-spacing: 0.3em;">Statement</span>
+                    <blockquote style="margin: 0;">
+                        <p class="quote">
+                            "The body is physical architecture in dialogue with space. Through controlled stillness and kinetic grace, fashion becomes a living narrative."
+                        </p>
+                    </blockquote>
+                    <div style="width: 40px; height: 1px; background-color: var(--text-primary); margin-top: 24px; margin-bottom: 16px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="color: var(--text-primary); font-size: 0.6875rem; letter-spacing: 0.2em;">Aishwarya Acharya</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Selected Highlights Section -->
+        <section class="container highlights-section" aria-label="Selected Highlights">
+            <div class="highlights-grid">
+                <!-- Left Text Column -->
+                <div class="highlights-text-col lazy-fade">
+                    <span class="label-caps highlight-label">Fashion & Portraits</span>
+                    <h2 class="display-lg highlight-heading">Selected<br>Highlights</h2>
+                    <div class="highlight-line" aria-hidden="true"></div>
+                    <p class="body-md highlight-desc">
+                        A curated series capturing the quiet strength, expressive movement and versatility that define my work.
+                    </p>
+                    <a href="portfolio.html" class="highlight-link">
+                        <span>View Portfolio</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+                
+                <!-- Right Collage Column -->
+                <div class="highlights-collage-col lazy-fade delay-200">
+                    <div class="collage-grid">
+                        <!-- Row 1, Image 1 (Landscape, spans 2) -->
+                        <a href="portfolio.html" class="collage-card span-2" aria-label="View Lifestyle Poise Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-1.jpg" alt="Natural Poise" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Natural Poise</span>
+                                <span class="collage-category">Lifestyle</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Row 1, Image 2 (Portrait, spans 1) -->
+                        <a href="portfolio.html" class="collage-card" aria-label="View Light & Form I Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-2.jpg" alt="Light & Form I" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Light & Form I</span>
+                                <span class="collage-category">Fashion</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Row 1, Image 3 (Portrait, spans 1) -->
+                        <a href="portfolio.html" class="collage-card" aria-label="View Portrait Study II Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-3.jpg" alt="Portrait Study II" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Portrait Study II</span>
+                                <span class="collage-category">Portrait</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Row 2, Image 4 (Portrait, spans 1) -->
+                        <a href="portfolio.html" class="collage-card" aria-label="View Form & Texture Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-4.jpg" alt="Form & Texture" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Form & Texture</span>
+                                <span class="collage-category">Study</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Row 2, Image 5 (Portrait, spans 1 - Grayscale removed) -->
+                        <a href="portfolio.html" class="collage-card" aria-label="View Spatial Dialogue Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-5.jpg" alt="Spatial Dialogue" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Spatial Dialogue</span>
+                                <span class="collage-category">Plate 01</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Row 2, Image 6 (Landscape, spans 2) -->
+                        <a href="portfolio.html" class="collage-card span-2" aria-label="View Kinetic Stillness Detail">
+                            <div class="collage-img-wrap">
+                                <img src="assets/images/gallery-6.jpg" alt="Kinetic Stillness" loading="lazy">
+                            </div>
+                            <div class="collage-meta">
+                                <span class="collage-title">Kinetic Stillness</span>
+                                <span class="collage-category">Movement</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Centered Quote -->
+            <div class="highlights-bottom lazy-fade delay-400">
+                <p class="highlights-quote">Exploring the intersection of movement, emotion and aesthetic expression.</p>
+                <div class="quote-line" aria-hidden="true"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="footer lazy-fade">
+        <div class="footer-container">
+            <div class="footer-grid-top">
+                <div class="footer-left-center-group">
+                    <!-- Left Column -->
+                    <div class="footer-logo-col">
+                        <a href="index.html" class="footer-logo" aria-label="AA Home">
+                            <img src="assets/images/logo.png" alt="AA Logo">
+                        </a>
+                        <p class="footer-brand-name-small">AISHWARYA ACHARYA</p>
+                    </div>
+
+                    <!-- Center Column -->
+                    <div class="footer-links-col footer-center-col">
+                        <h3 class="footer-section-heading">NAVIGATION</h3>
+                        <ul class="footer-horizontal-list">
+                            <li><a href="index.html" class="footer-nav-link">HOME</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="portfolio.html" class="footer-nav-link">PORTFOLIO</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="flexibility.html" class="footer-nav-link">FLEXIBILITY</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="about.html" class="footer-nav-link">ABOUT</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="contact.html" class="footer-nav-link">CONTACT</a></li>
+                        </ul>
+                        <p class="footer-center-branding">Editorial Model &bull; Flexibility &bull; Body Control &bull; Expressive Movement</p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="footer-links-col footer-right-col">
+                    <h3 class="footer-section-heading">CONNECT</h3>
+                    <div class="footer-connect-stack">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aishwaryaacharya.in@gmail.com&su=Booking%20%26%20Representation%20Inquiry" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="email">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>aishwaryaacharya.in@gmail.com</span>
+                        </a>
+                        <a href="https://www.instagram.com/aishwaryaa_acharya/" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-grid-bottom">
+                <p class="footer-copy-text">&copy; 2026 Aishwarya Acharya. All Rights Reserved.</p>
+                <p class="footer-credit-text">Designed & Developed by Vishal Prabhu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js?v=2.0"></script>
+</body>
+</html>

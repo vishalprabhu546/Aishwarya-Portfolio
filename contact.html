@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiries & Contact | Aishwarya Acharya</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Material icons for select dropdown arrow -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+    
+    <!-- Custom Cursive and Serif fonts for Contact Page Redesign -->
+    <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Contact page specific design overrides */
+        .contact-redesign-main {
+            background-color: #ffffff !important;
+            min-height: auto;
+            color: #111111;
+            padding-top: 120px;
+        }
+
+        .contact-redesign-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Two-column Hero Section */
+        .contact-hero-section {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            column-gap: clamp(40px, 5vw, 80px);
+            margin-bottom: 28px;
+            align-items: start;
+            box-sizing: border-box;
+        }
+
+        .contact-hero-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .contact-hero-left h1.display-serif {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 4.8rem); /* 72px - 88px visual target */
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            margin-top: 0;
+            text-transform: none;
+        }
+
+        .contact-hero-left h1.display-serif span {
+            display: block;
+        }
+
+        .booking-rep-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .booking-rep-line {
+            width: 48px;
+            height: 1px;
+            background-color: #111111;
+        }
+
+        .booking-rep-text {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #111111;
+        }
+
+        .contact-hero-right {
+            padding-top: 6px; /* Align text block top with heading top */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .contact-hero-intro {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+            line-height: 1.7;
+            color: #111111;
+            max-width: 520px;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        .signature-wrapper {
+            margin-top: 24px; /* Exact 24px spacing directly beneath paragraph */
+        }
+
+        .signature-name {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: clamp(2.6rem, 3.8vw, 3.4rem);
+            color: #C8AC91; /* Specific signature color */
+            font-weight: 400;
+            line-height: 1;
+            display: inline-block;
+            transform: rotate(-2deg);
+        }
+
+        /* Section Divider */
+        .hero-contact-divider {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px; /* Spacing below divider before form begins */
+        }
+
+        /* Two-Column Content Grid */
+        .contact-content-grid {
+            display: grid;
+            grid-template-columns: 3.5fr 6.5fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        /* Left Information Card (Reduced height by 15%) */
+        .editorial-info-card {
+            background-color: #FAF8F5; /* Soft premium off-white */
+            padding: 28px; /* Compact padding */
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* Tight visual gap */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); /* Subtle shadow */
+            box-sizing: border-box;
+        }
+
+        .card-section {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .card-icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111111;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .card-section-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-grow: 1;
+        }
+
+        .card-section-label {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.35em; /* Custom label letter-spacing */
+            text-transform: uppercase;
+            color: #111111;
+            margin-bottom: 2px;
+        }
+
+        .card-divider-line {
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.06);
+            margin: 2px 0;
+            width: 100%;
+        }
+
+        .card-link-item {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: #111111;
+            font-weight: 400;
+            transition: opacity 0.3s ease;
+            width: fit-content;
+        }
+
+        .card-link-item:hover {
+            opacity: 0.6;
+        }
+
+        .card-text-item {
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #4a4a4a;
+            font-weight: 300;
+        }
+
+        .card-locations {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: #5a5a5a;
+            font-weight: 400;
+        }
+
+        /* Right Form Styling */
+        .luxury-editorial-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* Tight elegant spacing */
+        }
+
+        .form-row-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .luxury-field-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .luxury-field-label {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.35em; /* Uppercase letter spacing */
+            text-transform: uppercase;
+            color: #5a5a5a;
+            margin-bottom: 2px;
+        }
+
+        .luxury-input-field {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.15); /* Thin elegant black underline */
+            color: #111111;
+            padding: 6px 0 8px 0;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 300;
+            border-radius: 0 !important;
+            width: 100%;
+            transition: border-color 0.4s ease;
+        }
+
+        .luxury-input-field::placeholder {
+            color: #a0a0a0;
+            font-weight: 300;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .luxury-input-field:focus {
+            outline: none;
+            box-shadow: none;
+            border-bottom: 1px solid #111111;
+        }
+
+        /* Bottom border animation line */
+        .field-border-focus-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1.5px;
+            background-color: #111111;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .luxury-input-field:focus ~ .field-border-focus-line {
+            width: 100%;
+        }
+
+        /* Dropdown Styling */
+        select.luxury-input-field {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            background-image: none !important; /* Remove default arrow */
+            padding-right: 32px;
+        }
+
+        .luxury-dropdown-arrow {
+            position: absolute;
+            right: 0;
+            bottom: 8px;
+            pointer-events: none;
+            color: #5a5a5a;
+            font-size: 1.25rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .luxury-input-field:focus ~ .luxury-dropdown-arrow {
+            transform: rotate(180deg);
+            color: #111111;
+        }
+
+        textarea.luxury-input-field {
+            resize: none;
+            min-height: 80px; /* Reduced message height */
+        }
+
+        /* Submit Button Styling */
+        .luxury-submit-btn-wrapper {
+            margin-top: 8px;
+        }
+
+        .luxury-submit-button {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 16px 24px; /* Tightened button size */
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 0 !important;
+            transition: background-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .luxury-submit-button:hover {
+            background-color: #222222;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .luxury-submit-button:active {
+            transform: translateY(0);
+        }
+
+        /* Compact Footer Override specifically for Contact Redesign */
+        .footer {
+            padding: 32px 0 !important; /* Extremely tight footer */
+        }
+        .footer-main {
+            gap: 32px !important;
+        }
+        .footer-col-title {
+            margin-bottom: 8px !important;
+        }
+        .footer-col-subtitle {
+            margin-top: 12px !important;
+            margin-bottom: 6px !important;
+        }
+        .footer-col-list, .footer-col-sublist {
+            gap: 6px !important;
+        }
+
+        /* Success Message Styling */
+        .success-message-redesign {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+            text-align: center;
+            width: 100%;
+            animation: fadeInSuccess 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInSuccess {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 1024px) {
+            .contact-hero-section {
+                grid-template-columns: 45% 55%;
+                column-gap: 32px;
+                margin-bottom: 32px;
+            }
+            .contact-hero-right {
+                padding-top: 0;
+            }
+            .contact-content-grid {
+                grid-template-columns: 3.5fr 6.5fr;
+                gap: 32px;
+            }
+            .form-row-two-col {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* Mobile View Redesign (≤768px) - Compact Above-the-Fold Form Visibility */
+        @media (max-width: 768px) {
+            /* Container & Page Padding */
+            .contact-redesign-main {
+                padding-top: 68px !important;
+                padding-bottom: 24px !important;
+            }
+
+            .contact-redesign-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding-left: clamp(14px, 4vw, 18px) !important;
+                padding-right: clamp(14px, 4vw, 18px) !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Hero Section: Compact Height (~35-40% reduction) */
+            .contact-hero-section {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                gap: 4px !important;
+                margin-bottom: 8px !important;
+                width: 100% !important;
+            }
+
+            .contact-hero-left {
+                width: 100% !important;
+                align-items: center !important;
+                text-align: center !important;
+            }
+
+            .contact-hero-left h1.display-serif {
+                font-size: clamp(1.6rem, 5.8vw, 2.1rem) !important;
+                line-height: 0.95 !important;
+                text-align: center !important;
+                align-self: center !important;
+                margin-bottom: 4px !important;
+            }
+
+            .booking-rep-divider {
+                justify-content: center !important;
+                margin-top: 1px !important;
+                margin-bottom: 3px !important;
+                width: 100% !important;
+                gap: 6px !important;
+            }
+
+            .booking-rep-line {
+                width: 20px !important;
+            }
+
+            .booking-rep-text {
+                font-size: 0.52rem !important;
+                letter-spacing: 0.22em !important;
+            }
+
+            .contact-hero-right {
+                width: 100% !important;
+                padding-top: 0 !important;
+                align-items: center !important;
+                text-align: center !important;
+            }
+
+            .contact-hero-intro {
+                text-align: center !important;
+                margin: 0 auto !important;
+                font-size: 0.8rem !important;
+                line-height: 1.4 !important;
+                max-width: 400px !important;
+                color: #111111 !important;
+            }
+
+            .signature-wrapper {
+                margin-top: 2px !important;
+                display: flex !important;
+                justify-content: center !important;
+                width: 100% !important;
+            }
+
+            .signature-name {
+                font-size: clamp(1.3rem, 4vw, 1.6rem) !important;
+                transform: rotate(-2deg) !important;
+            }
+
+            /* Section Divider */
+            .hero-contact-divider {
+                margin-bottom: 8px !important;
+            }
+
+            /* Main Content Grid: Vertical Single-Column Stack */
+            .contact-content-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 10px !important;
+                width: 100% !important;
+                margin-bottom: 20px !important;
+            }            /* Contact Information Cards: 60/40 Split Grid Top Cards + Full-Width 3rd Card */
+            .editorial-info-card {
+                width: 100% !important;
+                background-color: transparent !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                display: grid !important;
+                grid-template-columns: 1.45fr 1fr !important; /* ~59% / 41% split for optimal email fit */
+                gap: 10px !important;
+                align-items: stretch !important;
+            }
+
+            .card-divider-line {
+                display: none !important;
+            }
+
+            .card-section {
+                background-color: #FAF8F5 !important;
+                padding: 12px 12px !important;
+                border-radius: 8px !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025) !important;
+                border: 1px solid rgba(0, 0, 0, 0.04) !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+                width: 100% !important;
+                height: 100% !important;
+                box-sizing: border-box !important;
+                min-width: 0 !important;
+            }
+
+            /* Explicit placement for 1st card: Direct Booking (Row 1, Col 1 - ~60% width) */
+            .editorial-info-card > .card-section:nth-child(1) {
+                grid-column: 1 / span 1 !important;
+                grid-row: 1 !important;
+                padding-right: 8px !important;
+            }
+
+            /* Explicit placement for 2nd card: Digital Portfolio (Row 1, Col 2 - ~40% width) */
+            .editorial-info-card > .card-section:nth-child(3) {
+                grid-column: 2 / span 1 !important;
+                grid-row: 1 !important;
+            }
+
+            /* Explicit placement for 3rd card: Representation (Row 2, Spans Full Width) */
+            .editorial-info-card > .card-section:nth-child(5) {
+                grid-column: 1 / -1 !important;
+                grid-row: 2 !important;
+                padding: 12px 14px !important;
+            }
+
+            .card-icon-container {
+                width: 20px !important;
+                height: 20px !important;
+                flex-shrink: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                margin-top: 2px !important;
+            }
+
+            .card-icon-container svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            .card-section-content {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2px !important;
+                flex-grow: 1 !important;
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+
+            .card-section-label {
+                font-size: 0.52rem !important;
+                letter-spacing: 0.18em !important;
+                margin-bottom: 2px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                color: #111111 !important;
+                font-weight: 600 !important;
+            }
+
+            /* Email Link Styling for Direct Booking */
+            .card-link-item[data-profile="email"] {
+                font-size: clamp(0.7rem, 2.7vw, 0.78rem) !important;
+                line-height: 1.35 !important;
+                letter-spacing: -0.02em !important;
+                font-weight: 400 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                display: block !important;
+                max-width: 100% !important;
+            }
+
+            .card-link-item {
+                font-size: 0.76rem !important;
+                line-height: 1.35 !important;
+                font-weight: 400 !important;
+            }
+
+            .card-text-item {
+                font-size: 0.74rem !important;
+                line-height: 1.35 !important;
+            }
+
+            .card-locations {
+                font-size: 0.7rem !important;
+                color: #5a5a5a !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            /* Contact Form: Immediate Stacked Fields */
+            .form-redesign-wrapper {
+                width: 100% !important;
+                margin-top: 0 !important;
+            }
+
+            .luxury-editorial-form {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                width: 100% !important;
+            }
+
+            .form-row-two-col {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                width: 100% !important;
+            }
+
+            .luxury-field-group {
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2px !important;
+            }
+
+            .luxury-field-label {
+                font-size: 0.52rem !important;
+                letter-spacing: 0.22em !important;
+                color: #5a5a5a !important;
+            }
+
+            .luxury-input-field {
+                width: 100% !important;
+                min-height: 36px !important;
+                padding: 2px 0 4px 0 !important;
+                font-size: 0.85rem !important;
+                box-sizing: border-box !important;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.18) !important;
+            }
+
+            select.luxury-input-field {
+                padding-right: 24px !important;
+                height: 36px !important;
+            }
+
+            textarea.luxury-input-field {
+                min-height: 80px !important;
+                padding-top: 4px !important;
+                line-height: 1.35 !important;
+            }
+
+            .luxury-dropdown-arrow {
+                bottom: 8px !important;
+                font-size: 1.05rem !important;
+            }
+
+            /* Send Inquiry Button: Full-width Centered Button */
+            .luxury-submit-btn-wrapper {
+                width: 100% !important;
+                margin-top: 4px !important;
+            }
+
+            .luxury-submit-button {
+                width: 100% !important;
+                height: 46px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 0 18px !important;
+                font-size: 0.68rem !important;
+                letter-spacing: 0.25em !important;
+                text-align: center !important;
+                border-radius: 0 !important;
+            }
+        }
+
+        /* Narrow Mobile Screens Fallback (<360px) */
+        @media (max-width: 359px) {
+            .editorial-info-card {
+                grid-template-columns: 1fr !important;
+            }
+            .editorial-info-card > .card-section:nth-child(1),
+            .editorial-info-card > .card-section:nth-child(3),
+            .editorial-info-card > .card-section:nth-child(5) {
+                grid-column: 1 / -1 !important;
+                grid-row: auto !important;
+            }
+            .card-link-item[data-profile="email"] {
+                white-space: normal !important;
+                word-break: break-all !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal loading preloader screen -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-monogram" data-profile="name">Aishwarya Acharya</div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Aishwarya Acharya Home"><img src="assets/images/logo.png" alt="Aishwarya Acharya Logo"></a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="flexibility.html" class="nav-link">Flexibility</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            
+            <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu -->
+    <div class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="portfolio.html" class="mobile-nav-link">Portfolio</a></li>
+            <li><a href="flexibility.html" class="mobile-nav-link">Flexibility</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="contact.html" class="mobile-nav-link active">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="contact-redesign-main">
+        <div class="contact-redesign-container">
+            
+            <!-- Hero Section -->
+            <section class="contact-hero-section lazy-fade" aria-label="Let's Create Intro">
+                <!-- Left Column: Title & Line -->
+                <div class="contact-hero-left">
+                    <h1 class="display-serif">
+                        <span style="color: #C8AC91; font-weight: 500;">Let's</span>
+                        <span style="color: #111111; font-weight: 600;">Create</span>
+                    </h1>
+                    <div class="booking-rep-divider">
+                        <div class="booking-rep-line"></div>
+                        <span class="booking-rep-text">BOOKING & REPRESENTATION</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Introduction Paragraph & Signature -->
+                <div class="contact-hero-right">
+                    <p class="contact-hero-intro">
+                        For editorial bookings, brand collaborations, campaign work and representation inquiries, please complete the form or get in touch directly.
+                    </p>
+                    <div class="signature-wrapper">
+                        <span class="signature-name">Aishwarya Acharya</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subtle Divider -->
+            <div class="hero-contact-divider"></div>
+
+            <!-- Main Content Grid -->
+            <div class="contact-content-grid">
+                
+                <!-- Left Column: Sidebar Info Card -->
+                <aside class="editorial-info-card lazy-fade">
+                    
+                    <!-- Section 1: Direct Booking -->
+                    <div class="card-section">
+                        <div class="card-icon-container">
+                            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="20" cy="20" r="19"></circle>
+                                <rect x="13" y="15" width="14" height="10" rx="1"></rect>
+                                <path d="M13 16l7 5 7-5"></path>
+                            </svg>
+                        </div>
+                        <div class="card-section-content">
+                            <h2 class="card-section-label">Direct Booking</h2>
+                            <a href="#" class="card-link-item" data-profile="email">[Email loading...]</a>
+                            <p class="card-locations" data-profile="location-address">[Locations loading...]</p>
+                        </div>
+                    </div>
+
+                    <div class="card-divider-line"></div>
+
+                    <!-- Section 2: Digital Portfolio -->
+                    <div class="card-section">
+                        <div class="card-icon-container">
+                            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="20" cy="20" r="19"></circle>
+                                <rect x="14" y="14" width="12" height="12" rx="3"></rect>
+                                <circle cx="20" cy="20" r="2.5"></circle>
+                                <circle cx="23" cy="17" r="0.5" fill="currentColor"></circle>
+                            </svg>
+                        </div>
+                        <div class="card-section-content">
+                            <h2 class="card-section-label">Digital Portfolio</h2>
+                            <a href="#" class="card-link-item" target="_blank" rel="noopener noreferrer" data-profile="instagram">Instagram</a>
+                            <a href="#" class="card-link-item">Catalogue</a>
+                        </div>
+                    </div>
+
+                    <div class="card-divider-line"></div>
+
+                    <!-- Section 3: Representation -->
+                    <div class="card-section">
+                        <div class="card-icon-container">
+                            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="20" cy="20" r="19"></circle>
+                                <path d="M13 20l14-6-5 13-2-5-7-2z"></path>
+                                <line x1="20" y1="20" x2="27" y2="14"></line>
+                            </svg>
+                        </div>
+                        <div class="card-section-content">
+                            <h2 class="card-section-label">Representation</h2>
+                            <p class="card-text-item">
+                                Available worldwide for editorial campaigns, fashion brands, commercial shoots and agency collaborations.
+                            </p>
+                        </div>
+                    </div>
+
+                </aside>
+
+                <!-- Right Column: Inquiry Form -->
+                <section class="form-redesign-wrapper lazy-fade delay-200" aria-label="Editorial Inquiry Form">
+                    <form class="luxury-editorial-form" action="#" method="POST" aria-label="Inquiry Form">
+                        
+                        <!-- Name & Email fields in a row -->
+                        <div class="form-row-two-col">
+                            <!-- Full Name -->
+                            <div class="luxury-field-group">
+                                <label class="luxury-field-label" for="form-name">Full Name</label>
+                                <input class="luxury-input-field" id="form-name" name="name" type="text" placeholder="Enter your full name" required autocomplete="name">
+                                <div class="field-border-focus-line"></div>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="luxury-field-group">
+                                <label class="luxury-field-label" for="form-email">Email Address</label>
+                                <input class="luxury-input-field" id="form-email" name="email" type="email" placeholder="Enter your email address" required autocomplete="email">
+                                <div class="field-border-focus-line"></div>
+                            </div>
+                        </div>
+
+                        <!-- Inquiry Type -->
+                        <div class="luxury-field-group">
+                            <label class="luxury-field-label" for="form-subject">Inquiry Type</label>
+                            <select class="luxury-input-field" id="form-subject" name="subject" required>
+                                <option value="" disabled selected hidden>Select inquiry type</option>
+                                <option value="editorial">Editorial Shoot</option>
+                                <option value="campaign">Fashion Campaign</option>
+                                <option value="collaboration">Brand Collaboration</option>
+                                <option value="agency">Agency Representation</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="material-symbols-outlined luxury-dropdown-arrow" aria-hidden="true">expand_more</span>
+                            <div class="field-border-focus-line"></div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="luxury-field-group">
+                            <label class="luxury-field-label" for="form-message">Message</label>
+                            <textarea class="luxury-input-field" id="form-message" name="message" placeholder="Tell us about your project or inquiry" required autocomplete="off"></textarea>
+                            <div class="field-border-focus-line"></div>
+                        </div>
+
+                        <!-- Submit CTA -->
+                        <div class="luxury-submit-btn-wrapper">
+                            <button type="submit" class="luxury-submit-button">
+                                Send Inquiry
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer lazy-fade">
+        <div class="footer-container">
+            <div class="footer-grid-top">
+                <div class="footer-left-center-group">
+                    <!-- Left Column -->
+                    <div class="footer-logo-col">
+                        <a href="index.html" class="footer-logo" aria-label="AA Home">
+                            <img src="assets/images/logo.png" alt="AA Logo">
+                        </a>
+                        <p class="footer-brand-name-small">AISHWARYA ACHARYA</p>
+                    </div>
+
+                    <!-- Center Column -->
+                    <div class="footer-links-col footer-center-col">
+                        <h3 class="footer-section-heading">NAVIGATION</h3>
+                        <ul class="footer-horizontal-list">
+                            <li><a href="index.html" class="footer-nav-link">HOME</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="portfolio.html" class="footer-nav-link">PORTFOLIO</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="flexibility.html" class="footer-nav-link">FLEXIBILITY</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="about.html" class="footer-nav-link">ABOUT</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="contact.html" class="footer-nav-link">CONTACT</a></li>
+                        </ul>
+                        <p class="footer-center-branding">Editorial Model &bull; Flexibility &bull; Body Control &bull; Expressive Movement</p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="footer-links-col footer-right-col">
+                    <h3 class="footer-section-heading">CONNECT</h3>
+                    <div class="footer-connect-stack">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aishwaryaacharya.in@gmail.com&su=Booking%20%26%20Representation%20Inquiry" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="email">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>aishwaryaacharya.in@gmail.com</span>
+                        </a>
+                        <a href="https://www.instagram.com/aishwaryaa_acharya/" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-grid-bottom">
+                <p class="footer-copy-text">&copy; 2026 Aishwarya Acharya. All Rights Reserved.</p>
+                <p class="footer-credit-text">Designed & Developed by Vishal Prabhu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js?v=2.0"></script>
+</body>
+</html>

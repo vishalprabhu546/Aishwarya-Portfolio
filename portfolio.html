@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Aishwarya Acharya</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Minimal loading preloader screen -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-monogram" data-profile="name">Aishwarya Acharya</div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Aishwarya Acharya Home"><img src="assets/images/logo.png" alt="Aishwarya Acharya Logo"></a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+                <li><a href="flexibility.html" class="nav-link">Flexibility</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu -->
+    <div class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="portfolio.html" class="mobile-nav-link active">Portfolio</a></li>
+            <li><a href="flexibility.html" class="mobile-nav-link">Flexibility</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <main style="padding-top: 100px;">
+        <section class="container section-padding" style="padding-top: 40px;" aria-label="Aishwarya Acharya Portfolio Gallery">
+            <!-- Section Header -->
+            <header class="lazy-fade" style="margin-bottom: 32px;">
+                <div class="portfolio-header-container">
+                    <h1 class="display-md" style="margin-bottom: 0;">Portfolio</h1>
+                    
+                    <!-- Elegant Editorial Quote Composition -->
+                    <div class="portfolio-editorial-quote">
+                        <span class="editorial-quote-mark" aria-hidden="true">“</span>
+                        <p class="editorial-quote-text">Fashions fade, style is eternal.</p>
+                        <div class="editorial-divider"></div>
+                        <span class="editorial-quote-author">Yves Saint Laurent</span>
+                    </div>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="filter-wrapper" role="tablist" aria-label="Filter portfolio by category">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button class="filter-btn" data-filter="portraits" role="tab" aria-selected="false">Portraits</button>
+                    <button class="filter-btn" data-filter="fashion" role="tab" aria-selected="false">Fashion</button>
+                    <button class="filter-btn" data-filter="movement" role="tab" aria-selected="false">Movement</button>
+                    <button class="filter-btn" data-filter="lifestyle" role="tab" aria-selected="false">Lifestyle</button>
+                </div>
+            </header>
+
+            <!-- Asymmetrical Magazine Grid -->
+            <div class="editorial-grid portfolio-grid-compact">
+                <!-- ==================== CHAPTER 01: SILENCE & FORM ==================== -->
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-top: 12px; margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 01 / Silence & Form</span>
+                </div>
+
+                <!-- Row 1: Square accents, aligned baseline -->
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_01_port.jpg" alt="Classic Study I" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="lifestyle">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_02_port.jpg" alt="Natural Poise" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_03_port.jpg" alt="Portrait Study II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_04_port.jpg" alt="Kinetic Stillness" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Portrait layout, aligned baseline -->
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_05_port.jpg" alt="Editorial Study IV" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-100" data-category="fashion" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 24px; padding-right: 24px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.95rem, 1.6vw, 1.1rem); line-height: 1.6; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "Through controlled stillness and kinetic grace, physical form becomes a living narrative."
+                        </p>
+                    </blockquote>
+                    <div style="width: 30px; height: 1px; background-color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5625rem; letter-spacing: 0.15em; color: var(--text-muted);">Aishwarya Acharya</span>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-200" data-category="portraits">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_06_port.jpg" alt="Classic Muse Study" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 02: SPATIAL ARCHITECTURE ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 02 / Spatial Architecture</span>
+                </div>
+
+                <!-- Row 1: Portrait series, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_07_port.jpg" alt="Campaign Study I" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_08_port.jpg" alt="Form & Silhouette II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_09_port.jpg" alt="Editorial Study V" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Squares series, equal height -->
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish.jpg" alt="Spatial Dialogue" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_11_port.jpg" alt="Structure Detail" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_12_port.jpg" alt="Kinetic Detail" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_13_port.jpg" alt="Editorial Study VI" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 03: KINETIC TENSION ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 03 / Kinetic Tension</span>
+                </div>
+
+                <!-- Row 1: Landscapes, equal height -->
+                <div class="col-6 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_14_port.jpg" alt="Classic Portrait III" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-6 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_15_port.jpg" alt="Movement Study" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Portraits & quote cell, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_16_port.jpg" alt="Symmetric Form" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-100" data-category="movement" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 24px; padding-right: 24px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.95rem, 1.6vw, 1.1rem); line-height: 1.6; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "The body in motion is physical poetry, bridging the gap between raw texture, controlled tension, and emotion."
+                        </p>
+                    </blockquote>
+                    <div style="width: 30px; height: 1px; background-color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5625rem; letter-spacing: 0.15em; color: var(--text-muted);">Movement Dynamics</span>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-200" data-category="portraits">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_17_port.jpg" alt="Classic Portrait IV" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 04: FLUID LINES ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 04 / Fluid Lines</span>
+                </div>
+
+                <!-- Row 1: Squares, equal height -->
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_18_port.jpg" alt="Classic Study V" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="lifestyle">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_19_port.jpg" alt="Brand Visual I" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="lifestyle">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_20_port.jpg" alt="Brand Visual II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_21_port.jpg" alt="Editorial Study VII" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Portraits, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_22_port.jpg" alt="Editorial Study VIII" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-100" data-category="movement" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 24px; padding-right: 24px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.95rem, 1.6vw, 1.1rem); line-height: 1.6; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "To express is to align the inner rhythm with the outer silhouette, creating a fluid dialogue with the camera."
+                        </p>
+                    </blockquote>
+                    <div style="width: 30px; height: 1px; background-color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5625rem; letter-spacing: 0.15em; color: var(--text-muted);">Editorial Artistry</span>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_24_port.jpg" alt="Classic Profile I" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 05: CHROMATIC CADENCE ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 05 / Chromatic Cadence</span>
+                </div>
+
+                <!-- Row 1: Portraits, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_25_port.jpg" alt="Classic Profile II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-100" data-category="movement" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 24px; padding-right: 24px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.95rem, 1.6vw, 1.1rem); line-height: 1.6; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "Style is the architecture of the soul, rendered in fabric, light, and motion."
+                        </p>
+                    </blockquote>
+                    <div style="width: 30px; height: 1px; background-color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5625rem; letter-spacing: 0.15em; color: var(--text-muted);">Visual Architecture</span>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_27_port.jpg" alt="Kinetic Lines" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Squares, equal height -->
+                <div class="col-3 editorial-card lazy-fade" data-category="lifestyle">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_28_port.jpg" alt="Brand Campaign II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="lifestyle">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_29_port.jpg" alt="Brand Campaign III" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_30_port.jpg" alt="Editorial Study IX" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_31_port.jpg" alt="Editorial Study X" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 06: DYNAMIC RESONANCE ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 06 / Dynamic Resonance</span>
+                </div>
+
+                <!-- Row 1: Landscapes, equal height -->
+                <div class="col-6 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_32_port.jpg" alt="Classic Study VI" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-6 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_33_port.jpg" alt="Classic Study VII" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Portraits and Quote cell, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_34_port.jpg" alt="Form & Line III" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-100" data-category="fashion" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 24px; padding-right: 24px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.95rem, 1.6vw, 1.1rem); line-height: 1.6; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "In fashion photography, the goal is structured balance, visual clarity and physical poise."
+                        </p>
+                    </blockquote>
+                    <div style="width: 30px; height: 1px; background-color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5625rem; letter-spacing: 0.15em; color: var(--text-muted);">Fashion Balance</span>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade delay-200" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_35_port.jpg" alt="Form & Line IV" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 07: SILENT ELEGANCE ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 07 / Silent Elegance</span>
+                </div>
+
+                <!-- Row 1: Squares, equal height -->
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_36_port.jpg" alt="Editorial Study XI" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_37_port.jpg" alt="Editorial Study XII" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_38_port.jpg" alt="Classic Study VIII" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_39_port.jpg" alt="Classic Study IX" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Portraits, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_40_port.jpg" alt="Studio Campaign I" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_41_port.jpg" alt="Studio Campaign II" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_42_port.jpg" alt="Kinetic Rhythm" loading="lazy">
+                    </div>
+                </div>
+
+
+                <!-- ==================== CHAPTER 08: VISUAL POETRY ==================== -->
+                <div class="col-12 hairline-divider editorial-card" data-category="all" style="margin: 40px 0 20px 0;"></div>
+                
+                <div class="col-12 editorial-card lazy-fade" data-category="all" style="margin-bottom: 24px;">
+                    <span class="label-caps" style="color: var(--text-muted); font-size: 0.65rem; letter-spacing: 0.25em; font-weight: 500;">Chapter 08 / Visual Poetry</span>
+                </div>
+
+                <!-- Row 1: Portraits, equal height -->
+                <div class="col-4 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_43_port.jpg" alt="Kinetic Flow" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_44_port.jpg" alt="Editorial Study XIII" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-4 editorial-card lazy-fade" data-category="fashion">
+                    <div class="img-container aspect-3-4">
+                        <img src="assets/images/aish_45_port.jpg" alt="Editorial Study XIV" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Row 2: Squares and Quote cell, equal height -->
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_46_port.jpg" alt="Studio Portrait V" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="portraits">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_47_port.jpg" alt="Studio Portrait VI" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade" data-category="movement">
+                    <div class="img-container aspect-square">
+                        <img src="assets/images/aish_48_port.jpg" alt="Kinetic Shape" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-3 editorial-card lazy-fade delay-100" data-category="fashion" style="display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border-color); padding-left: 16px; padding-right: 16px;">
+                    <blockquote style="margin: 0;">
+                        <p class="quote" style="font-size: clamp(0.9rem, 1.5vw, 1.05rem); line-height: 1.5; color: var(--text-secondary); margin: 0; font-style: italic; font-weight: 300;">
+                            "Fashion is physical poetry, where body structure communicates what is unsaid."
+                        </p>
+                    </blockquote>
+                    <div style="width: 24px; height: 1px; background-color: var(--text-muted); margin-top: 12px; margin-bottom: 6px;" aria-hidden="true"></div>
+                    <span class="label-caps" style="font-size: 0.5rem; letter-spacing: 0.15em; color: var(--text-muted);">Poetry Study</span>
+                </div>
+
+                <!-- Row 3: Banners, equal height -->
+                <div class="col-6 editorial-card lazy-fade" data-category="fashion" style="margin-top: 16px;">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_49_port.jpg" alt="Studio Campaign III" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-6 editorial-card lazy-fade" data-category="fashion" style="margin-top: 16px;">
+                    <div class="img-container aspect-16-9">
+                        <img src="assets/images/aish_50_port.jpg" alt="Editorial Study XV" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer lazy-fade">
+        <div class="footer-container">
+            <div class="footer-grid-top">
+                <div class="footer-left-center-group">
+                    <!-- Left Column -->
+                    <div class="footer-logo-col">
+                        <a href="index.html" class="footer-logo" aria-label="AA Home">
+                            <img src="assets/images/logo.png" alt="AA Logo">
+                        </a>
+                        <p class="footer-brand-name-small">AISHWARYA ACHARYA</p>
+                    </div>
+
+                    <!-- Center Column -->
+                    <div class="footer-links-col footer-center-col">
+                        <h3 class="footer-section-heading">NAVIGATION</h3>
+                        <ul class="footer-horizontal-list">
+                            <li><a href="index.html" class="footer-nav-link">HOME</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="portfolio.html" class="footer-nav-link">PORTFOLIO</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="flexibility.html" class="footer-nav-link">FLEXIBILITY</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="about.html" class="footer-nav-link">ABOUT</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="contact.html" class="footer-nav-link">CONTACT</a></li>
+                        </ul>
+                        <p class="footer-center-branding">Editorial Model &bull; Flexibility &bull; Body Control &bull; Expressive Movement</p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="footer-links-col footer-right-col">
+                    <h3 class="footer-section-heading">CONNECT</h3>
+                    <div class="footer-connect-stack">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aishwaryaacharya.in@gmail.com&su=Booking%20%26%20Representation%20Inquiry" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="email">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>aishwaryaacharya.in@gmail.com</span>
+                        </a>
+                        <a href="https://www.instagram.com/aishwaryaa_acharya/" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-grid-bottom">
+                <p class="footer-copy-text">&copy; 2026 Aishwarya Acharya. All Rights Reserved.</p>
+                <p class="footer-credit-text">Designed & Developed by Vishal Prabhu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js?v=2.0"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Movement &amp; Profile - AURA MODELS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "outline-variant": "#cfc4c5",
+                        "surface": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-container": "#858383",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "background": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "secondary": "#5d5f5f",
+                        "surface-dim": "#dadada",
+                        "on-surface-variant": "#4c4546",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-container": "#848484",
+                        "outline": "#7e7576",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-primary-fixed-variant": "#474747",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-background": "#1a1c1c",
+                        "secondary-container": "#dcdddd",
+                        "on-secondary-container": "#5f6161",
+                        "surface-container": "#eeeeee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Bodoni Moda"],
+                        "quote": ["Bodoni Moda"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Bodoni Moda"],
+                        "display-md": ["Bodoni Moda"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Bodoni Moda"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "36px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["84px", { "lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-md": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f9f9f9; color: #1a1c1c; }
+        .clip-path-reveal { clip-path: inset(100% 0 0 0); animation: revealUp 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        @keyframes revealUp { to { clip-path: inset(0 0 0 0); } }
+        .fade-in-up { opacity: 0; transform: translateY(30px); animation: fadeInUp 1s ease-out forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/95 dark:bg-tertiary/95 border-b border-outline-variant dark:border-on-tertiary-fixed-variant transition-all duration-500 ease-in-out backdrop-blur-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-display-md text-headline-lg-mobile md:text-headline-lg text-primary dark:text-on-tertiary tracking-tighter" href="#">AURA MODELS</a>
+<!-- Desktop Nav -->
+<ul class="hidden md:flex gap-8 font-label-caps text-label-caps">
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:opacity-70 transition-opacity duration-300" href="#">HOME</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:opacity-70 transition-opacity duration-300" href="#">PORTFOLIO</a></li>
+<li class=""><a class="text-primary dark:text-on-tertiary border-b border-primary dark:border-on-tertiary pb-1" href="#">MOVEMENT</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:opacity-70 transition-opacity duration-300" href="#">ABOUT</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:opacity-70 transition-opacity duration-300" href="#">CONTACT</a></li>
+</ul>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary dark:text-on-tertiary cursor-pointer hover:opacity-70 transition-opacity duration-300">
+<span class="font-label-caps text-label-caps">MENU</span>
+</button>
+</div>
+</nav>
+<main class="pt-[120px]">
+<!-- Movement Section (Luxury Gallery) -->
+<section class="w-full min-h-screen bg-tertiary text-on-tertiary relative overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter relative z-10">
+<div class="col-span-1 md:col-span-4 flex flex-col justify-start md:pt-20 fade-in-up" style="animation-delay: 0.1s;">
+<span class="font-label-caps text-label-caps text-on-tertiary-container mb-4 block">PROFESSIONAL ASSET</span>
+<h1 class="font-display-lg text-display-md md:text-display-lg mb-8 leading-[0.9] tracking-tighter">Movement &amp; Body <br/>Control.</h1>
+<p class="font-body-lg text-body-lg text-tertiary-fixed-dim max-w-sm mb-12">More than mere fitness; it is the mastery of physical architecture. An elite proficiency in spatial expression, flexibility, and controlled structural tension that transforms editorial vision into high-fashion reality.</p>
+<!-- Model Profile Card -->
+<div class="border-t border-on-tertiary-fixed-variant pt-8 mt-auto">
+<h3 class="font-label-caps text-label-caps mb-6 text-on-tertiary">MODEL PROFILE</h3>
+<dl class="grid grid-cols-2 gap-y-4 gap-x-8 font-label-caps text-[10px] tracking-widest text-on-tertiary-container">
+<div>
+<dt class="text-tertiary-fixed-dim opacity-50 mb-1">HEIGHT</dt>
+<dd class="text-on-tertiary text-xs">178CM / 5'10"</dd>
+</div>
+<div>
+<dt class="text-tertiary-fixed-dim opacity-50 mb-1">MEASUREMENTS</dt>
+<dd class="text-on-tertiary text-xs">84-60-88</dd>
+</div>
+<div>
+<dt class="text-tertiary-fixed-dim opacity-50 mb-1">HAIR / EYES</dt>
+<dd class="text-on-tertiary text-xs">BROWN / HAZEL</dd>
+</div>
+<div>
+<dt class="text-tertiary-fixed-dim opacity-50 mb-1">LOCATION</dt>
+<dd class="text-on-tertiary text-xs">PARIS / LONDON</dd>
+</div>
+<div class="col-span-2">
+<dt class="text-tertiary-fixed-dim opacity-50 mb-1">ADDITIONAL SKILLS</dt>
+<dd class="text-on-tertiary text-xs">ELITE FLEXIBILITY, CONTEMPORARY DANCE, FLUID MOVEMENT MASTERY</dd>
+</div>
+</dl>
+</div>
+</div>
+<div class="col-span-1 md:col-span-5 relative h-[60vh] md:h-[85vh] w-full clip-path-reveal" style="animation-delay: 0.3s;">
+<img alt="Artistic fashion movement photography emphasizing extreme flexibility." class="absolute inset-0 w-full h-full object-cover object-center grayscale hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida/AP1WRLupRXQsr5NJ9V6pufiQxeCvsVdi67PC8Yb93XCTJn0Xeg9tyU7tIC64aHj4v_HW6v3J6_tqMOUSNe4YxzAgSH7NMYDzwp1J1EzQSeWhrpmD-Z2cxCoJ0khpC3fP6ErLkCZ_4kPawb25EXq107SDAyuMGgtEiSM3Iy0Oh9JTyyG6XpdEpqJkIqcqQUZOQryDwbDxqP6ZSsD2z8jKzF2Cp7DbdxgHYnWGvfddqhHwLuXK0iUWpQgY-wj90gs"/>
+<div class="absolute bottom-4 left-4 font-label-caps text-[10px] text-on-tertiary/40 tracking-widest">FIG. 01 — ARCHITECTURAL TENSION</div>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-col gap-gutter">
+<div class="relative h-[30vh] md:h-[45vh] w-full clip-path-reveal" style="animation-delay: 0.5s;">
+<img alt="Cinematic fashion editorial highlighting architectural silhouette." class="absolute inset-0 w-full h-full object-cover object-center grayscale hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida/AP1WRLtOGR2mqsAFmp5luJpwcl1_dMRhlwGw3izvqZ-i8HyfJyIOFHYJwG4tUQjlU8mpqkEVgCgMsKzuAgVVD7bvXwejiDVTTAhkQ9OEXIXPw2tAYpbJ4GgNgmMZv8l7-9FHD6h2v1zR36wZnWi7x-ESqvGj4dSe-uOekS-VI2aR_2vx7FGnTbQnN1_Gq5C5Z4VgEGs1781615sMyjGSjMqYdIVlxNYcLxmH0B3m5sxkKhoZ1TESFYPGu_tIbg"/>
+<div class="absolute bottom-4 left-4 font-label-caps text-[10px] text-on-tertiary/40 tracking-widest">FIG. 02 — FLUID DYNAMICS</div>
+</div>
+<div class="relative h-[25vh] md:h-[35vh] w-full clip-path-reveal overflow-hidden bg-on-tertiary-fixed-variant/20 flex items-center justify-center p-8 border border-on-tertiary-fixed-variant" style="animation-delay: 0.7s;">
+<p class="font-quote text-body-lg text-center italic text-tertiary-fixed-dim leading-relaxed">"The body is the primary medium of the fashion narrative."</p>
+</div>
+</div>
+</div>
+<!-- Decorative Grain Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.05]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+</section>
+<!-- Gallery / Visual Proof -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-section-gap bg-surface max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="col-span-1 md:col-span-4 md:col-start-2 group">
+<div class="overflow-hidden mb-6">
+<img class="w-full h-auto aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Model mid-air jump in abstract designer clothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkptW_4woGPa-PfCg12Kj5MLBQx7f6MDQzIqAbp3NP5uy5V5Es1eWU4khy1QPidsnE8XLDnkRBqZfvhOMaAvzHIJGypu8nz26d8Es_wFtIOnNakMAFxsIZ0GU8jsSw3cYhq45T5UZ2LhfIHLMk813904dW8_Y8pKQZXOUC6Cs3nSNTJUn_28PmwOKISo2r1aqRlMN8iYjyWH81KWbNP-HIvZQlpVzBOoxaRMi384CY9Jp25PooCjylqQNkcS3OJbb8ks-0mhwRCQ0"/>
+</div>
+<p class="font-label-caps text-[10px] tracking-widest text-secondary text-right">PLATE 04 — KINETIC STUDY</p>
+</div>
+<div class="col-span-1 md:col-span-5 md:col-start-7 mt-12 md:mt-0 group">
+<div class="overflow-hidden mb-6">
+<img class="w-full h-auto aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Close up shot of model twisting torso in silk garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGSuomdGD7bg_VHkxKfRjUp_SMAuKFIC95fsm0Rqsi9CYzExltAG3pwzYL3ePkUW4AawpfZ-ZLCghCnNH_swFO055GQ3zs9lG_hIos-RgZ0uuq67ScdJIpTXyLUY1ax3VxO2OWNKyQgtMDSN62g0lU0XWlpHSLJXA9_50mMw0_J9SiSNURtaCePnzru5h8ND8QelXSDxeVQtqIL18TRV8zo3aaPI4XZ9Me-lsujfmjyaP93XwGFGpoHfiitaBob_W1rYRkIBUW_8"/>
+</div>
+<p class="font-label-caps text-[10px] tracking-widest text-secondary">PLATE 05 — DRAPERY &amp; FORM</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface dark:bg-tertiary border-t border-primary dark:border-on-tertiary-fixed-variant transition-colors duration-300">
+<div class="flex flex-col md:flex-row justify-between items-start px-margin-mobile md:px-margin-desktop py-20 gap-gutter max-w-container-max mx-auto">
+<div class="mb-12 md:mb-0">
+<a class="font-display-md text-display-md text-primary dark:text-on-tertiary block mb-4" href="#">AURA MODELS</a>
+<p class="font-label-caps text-label-caps text-secondary dark:text-on-tertiary-container">© 2024 AURA MODEL MANAGEMENT. ALL RIGHTS RESERVED.</p>
+</div>
+<ul class="flex flex-col md:flex-row gap-6 md:gap-12 font-label-caps text-label-caps">
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-tertiary underline transition-all" href="#">INSTAGRAM</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-tertiary underline transition-all" href="#">MODELS.COM</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-tertiary underline transition-all" href="#">VOGUE</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-tertiary underline transition-all" href="#">CONTACT</a></li>
+<li class=""><a class="text-secondary dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-tertiary underline transition-all" href="#">PRIVACY</a></li>
+</ul>
+</div>
+</footer>
+<script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up, .clip-path-reveal').forEach((el) => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+</body></html>

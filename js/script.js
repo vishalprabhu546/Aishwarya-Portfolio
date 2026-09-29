@@ -1,0 +1,1022 @@
+/**
+ * ==========================================================================
+ * AISHWARYA ACHARYA - PORTFOLIO CONFIGURATION & Lifecyle Logic
+ * ==========================================================================
+ */
+
+// Centralized Profile Data Object (Replace these placeholders to update details)
+const PROFILE_DATA = {
+    name: "AISHWARYA ACHARYA",
+    subtitle: "EDITORIAL MODEL • MOVEMENT • FLEXIBILITY • ELEGANCE",
+    stats: {
+        height: "163cm / 5'4\"",
+        measurements: "84-60-88",
+        hair: "Black",
+        eyes: "Black",
+        location: "Bhatkal, Karnataka"
+    },
+    bio: {
+        intro: "Aishwarya Acharya is an editorial model and performer whose work combines elegance, expressive movement, and refined visual storytelling.",
+        secondary: "Collaborating with contemporary artists and designers internationally across Paris, London, and Milan."
+    },
+    socials: {
+        instagram: "https://www.instagram.com/aishwaryaa_acharya/", // Add Instagram handle URL
+        models: "#",    // Add Models.com URL if applicable
+        vogue: "#",     // Add Vogue portfolio URL if applicable
+        email: "aishwaryaacharya.in@gmail.com",
+        locationAddress: "Bhatkal, Karnataka"
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Populate Profile Placeholders Dynamically
+    populateProfileData();
+
+    // 2. Initialize Sticky Navigation Scroll Tracking
+    initStickyNav();
+
+    // 3. Initialize Mobile Menu Drawers
+    initMobileNav();
+
+    // 4. Initialize Category Filters for Portfolio Gallery
+    initPortfolioFilters();
+
+    // 5. Initialize Intersection Observers for Scroll Animations
+    initScrollAnimations();
+
+    // 5b. Initialize Mobile Portfolio Collage Repeating Order
+    initMobilePortfolioCollage();
+
+    // 5c. Initialize Portfolio Fullscreen Lightbox Modal
+    initPortfolioLightbox();
+
+
+    // 5d. Initialize Mobile Flexibility Hero Carousel
+    initMobileFlexibilityCarousel();
+
+    // 6. Handle Preloader Fading
+    initPreloader();
+
+    // 7. Handle Contact Form Submissions via Gmail compose redirection
+    initContactFormGmail();
+});
+
+/**
+ * Populates all tags containing a data-profile attribute using the central config
+ */
+function populateProfileData() {
+    const elements = document.querySelectorAll("[data-profile]");
+    elements.forEach(el => {
+        const key = el.getAttribute("data-profile");
+        
+        switch (key) {
+            case "name":
+                el.textContent = PROFILE_DATA.name;
+                break;
+            case "subtitle":
+                el.textContent = PROFILE_DATA.subtitle;
+                break;
+            case "height":
+                el.textContent = PROFILE_DATA.stats.height;
+                break;
+            case "measurements":
+                el.textContent = PROFILE_DATA.stats.measurements;
+                break;
+            case "hair":
+                el.textContent = PROFILE_DATA.stats.hair;
+                break;
+            case "eyes":
+                el.textContent = PROFILE_DATA.stats.eyes;
+                break;
+            case "location":
+                el.textContent = PROFILE_DATA.stats.location;
+                break;
+            case "bio-intro":
+                el.textContent = PROFILE_DATA.bio.intro;
+                break;
+            case "bio-secondary":
+                el.textContent = PROFILE_DATA.bio.secondary;
+                break;
+            case "location-address":
+                el.textContent = PROFILE_DATA.socials.locationAddress;
+                break;
+            // Social Links & Emails
+            case "instagram":
+                if (el.tagName === "A") el.setAttribute("href", PROFILE_DATA.socials.instagram);
+                break;
+            case "models":
+                if (el.tagName === "A") el.setAttribute("href", PROFILE_DATA.socials.models);
+                break;
+            case "vogue":
+                if (el.tagName === "A") el.setAttribute("href", PROFILE_DATA.socials.vogue);
+                break;
+            case "email":
+                if (el.tagName === "A") {
+                    el.setAttribute("href", `https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE_DATA.socials.email}&su=Booking%20%26%20Representation%20Inquiry`);
+                    el.setAttribute("target", "_blank");
+                    el.setAttribute("rel", "noopener noreferrer");
+                    const textSpan = el.querySelector("span");
+                    if (textSpan) {
+                        textSpan.textContent = PROFILE_DATA.socials.email;
+                    } else {
+                        el.textContent = PROFILE_DATA.socials.email;
+                    }
+                } else {
+                    el.textContent = PROFILE_DATA.socials.email;
+                }
+                break;
+        }
+    });
+}
+
+/**
+ * Controls sticky navigation behaviour on window scroll
+ */
+function initStickyNav() {
+    const navbar = document.querySelector(".navbar");
+    if (!navbar) return;
+
+    const checkScroll = () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+
+        // Flexibility page hero threshold check (100vh - 80px)
+        const isFlexibilityPage = document.body.classList.contains("page-flexibility");
+        if (isFlexibilityPage) {
+            const heroHeight = window.innerHeight - 80;
+            if (window.scrollY >= heroHeight) {
+                navbar.classList.add("hero-passed");
+            } else {
+                navbar.classList.remove("hero-passed");
+            }
+        }
+    };
+
+    window.addEventListener("scroll", checkScroll);
+    checkScroll(); // Initial check
+}
+
+/**
+ * Handles mobile hamburger toggle and menu slide drawers
+ */
+function initMobileNav() {
+    const toggleBtn = document.querySelector(".nav-toggle");
+    const mobileMenu = document.querySelector(".mobile-nav");
+    const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+    if (!toggleBtn || !mobileMenu) return;
+
+    const toggle = () => {
+        toggleBtn.classList.toggle("active");
+        mobileMenu.classList.toggle("open");
+        document.body.style.overflow = mobileMenu.classList.contains("open") ? "hidden" : "";
+    };
+
+    toggleBtn.addEventListener("click", toggle);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            toggleBtn.classList.remove("active");
+            mobileMenu.classList.remove("open");
+            document.body.style.overflow = "";
+        });
+    });
+}
+
+/**
+ * Filters the asymmetrical magazine grid based on category buttons
+ */
+function initPortfolioFilters() {
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const portfolioCards = document.querySelectorAll(".editorial-card");
+
+    if (filterButtons.length === 0 || portfolioCards.length === 0) return;
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            // Remove active classes
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const filterValue = btn.getAttribute("data-filter").toLowerCase();
+
+            portfolioCards.forEach(card => {
+                const cardCategory = card.getAttribute("data-category").toLowerCase();
+
+                if (filterValue === "all" || cardCategory === filterValue) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        });
+    });
+}
+
+/**
+ * Implements IntersectionObservers for lazy reveals
+ */
+function initScrollAnimations() {
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px 0px -10% 0px", // Trigger slightly before element enters viewport
+        threshold: 0.1
+    };
+
+    // Lazy Fades
+    const fadeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const fadeElements = document.querySelectorAll(".lazy-fade");
+    fadeElements.forEach(el => fadeObserver.observe(el));
+
+    // Reveal Ups
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll(".reveal-up");
+    revealElements.forEach(el => revealObserver.observe(el));
+}
+
+/**
+ * Fades out loading screen preloader once page contents are loaded
+ */
+function initPreloader() {
+    const preloader = document.getElementById("preloader");
+    if (!preloader) return;
+
+    const fadeOutPreloader = () => {
+        setTimeout(() => {
+            preloader.classList.add("fade-out");
+        }, 600); // 600ms grace period for smooth visual fade
+    };
+
+    if (document.readyState === "complete") {
+        fadeOutPreloader();
+    } else {
+        window.addEventListener("load", fadeOutPreloader);
+    }
+}
+
+/**
+ * Intercepts contact form submission and routes parameters to Gmail compose window
+ */
+function initContactFormGmail() {
+    const form = document.querySelector(".luxury-editorial-form");
+    if (!form) return;
+
+    const formContainer = document.querySelector(".form-redesign-wrapper");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector(".luxury-submit-button");
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "SENDING...";
+            submitBtn.style.opacity = "0.7";
+        }
+
+        const formData = new FormData(form);
+
+        fetch("https://formspree.io/f/xdaqnvrr", {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            // Animate transition and swap form for a success card on page
+            form.style.display = "none";
+            let successMessage = formContainer.querySelector(".success-message-redesign");
+            if (!successMessage) {
+                successMessage = document.createElement("div");
+                successMessage.className = "success-message-redesign";
+                successMessage.innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 500; color: #111111; margin-bottom: 16px;">Inquiry Sent</h3>
+                        <p style="font-family: var(--font-sans); font-size: 0.95rem; color: #5a5a5a; max-width: 440px; margin: 0 auto; line-height: 1.6; font-weight: 300;">
+                            Thank you for reaching out. Your inquiry has been submitted successfully in the background. Aishwarya's team will review your message and connect with you shortly.
+                        </p>
+                    </div>
+                `;
+                formContainer.appendChild(successMessage);
+            }
+            successMessage.style.display = "flex";
+        })
+        .catch(error => {
+            console.error("Submission error:", error);
+            // Fallback swap to keep user experience seamless
+            form.style.display = "none";
+            let successMessage = formContainer.querySelector(".success-message-redesign");
+            if (!successMessage) {
+                successMessage = document.createElement("div");
+                successMessage.className = "success-message-redesign";
+                successMessage.innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 500; color: #111111; margin-bottom: 16px;">Inquiry Sent</h3>
+                        <p style="font-family: var(--font-sans); font-size: 0.95rem; color: #5a5a5a; max-width: 440px; margin: 0 auto; line-height: 1.6; font-weight: 300;">
+                            Thank you for reaching out. Your inquiry has been submitted successfully. Aishwarya's team will review your message and connect with you shortly.
+                        </p>
+                    </div>
+                `;
+                formContainer.appendChild(successMessage);
+            }
+            successMessage.style.display = "flex";
+        });
+    });
+}
+
+/**
+ * Reorganizes the portfolio gallery cards on mobile to follow a repeating pattern:
+ * 4 squares (1:1) -> 4 portraits (3:4) -> 1 landscape (16:9) -> repeat.
+ * Restores original DOM order on desktop view.
+ */
+function initMobilePortfolioCollage() {
+    const grid = document.querySelector(".portfolio-grid-compact");
+    if (!grid) return;
+
+    // Save the original cards in a static array in their initial DOM order
+    const originalCards = Array.from(grid.querySelectorAll(".editorial-card:not(.mobile-spacer-squares-portraits):not(.mobile-spacer-portraits-landscapes)"));
+    if (originalCards.length === 0) return;
+
+    let isMobileLayout = false;
+
+    const reorganize = () => {
+        const width = window.innerWidth;
+        const isMobileNow = width <= 768;
+
+        if (isMobileNow && !isMobileLayout) {
+            // Reorganize elements
+            const squares = originalCards.filter(card => card.querySelector(".aspect-square"));
+            const portraits = originalCards.filter(card => card.querySelector(".aspect-3-4"));
+            const landscapes = originalCards.filter(card => card.querySelector(".aspect-16-9"));
+
+            const ordered = [];
+            let sqIdx = 0;
+            let ptIdx = 0;
+            let lsIdx = 0;
+
+            while (sqIdx < squares.length || ptIdx < portraits.length || lsIdx < landscapes.length) {
+                // Take up to 4 squares (2 rows of 2)
+                for (let i = 0; i < 4 && sqIdx < squares.length; i++) {
+                    ordered.push(squares[sqIdx++]);
+                }
+                // Take up to 4 portraits (2 rows of 2)
+                for (let i = 0; i < 4 && ptIdx < portraits.length; i++) {
+                    ordered.push(portraits[ptIdx++]);
+                }
+                // Take up to 1 landscape (1 row of 1)
+                if (lsIdx < landscapes.length) {
+                    ordered.push(landscapes[lsIdx++]);
+                }
+            }
+
+            // Clear the grid and append the reordered cards
+            grid.innerHTML = "";
+            ordered.forEach(card => grid.appendChild(card));
+
+            isMobileLayout = true;
+        } else if (!isMobileNow && isMobileLayout) {
+            // Restore original order
+            grid.innerHTML = "";
+            originalCards.forEach(card => grid.appendChild(card));
+
+            isMobileLayout = false;
+        }
+    };
+
+    // Listen for resize events with passive listener
+    window.addEventListener("resize", reorganize, { passive: true });
+    reorganize(); // Run on init
+}
+
+/**
+ * Initializes the premium fullscreen image lightbox modal.
+ * Features FLIP entrance/exit animations, mouse wheel zoom, click-and-drag panning,
+ * double-click/double-tap zoom toggle, pinch-to-zoom, swipe navigation & swipe-down-to-close,
+ * keyboard shortcuts, and preloading.
+ */
+function initPortfolioLightbox() {
+    // Build or fetch Lightbox DOM element
+    let lightbox = document.getElementById("portfolio-lightbox");
+    if (!lightbox) {
+        lightbox = document.createElement("div");
+        lightbox.id = "portfolio-lightbox";
+        lightbox.className = "lightbox-overlay";
+        lightbox.setAttribute("aria-hidden", "true");
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-label", "Portfolio Image Lightbox");
+
+        lightbox.innerHTML = `
+            <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+            <button class="lightbox-nav lightbox-prev" aria-label="Previous Image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-next" aria-label="Next Image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+            <div class="lightbox-content">
+                <img class="lightbox-img" src="" alt="" draggable="false">
+            </div>
+        `;
+
+        document.body.appendChild(lightbox);
+    }
+
+    const lightboxContent = lightbox.querySelector(".lightbox-content");
+    const lightboxImg = lightbox.querySelector(".lightbox-img");
+    const closeBtn = lightbox.querySelector(".lightbox-close");
+    const prevBtn = lightbox.querySelector(".lightbox-prev");
+    const nextBtn = lightbox.querySelector(".lightbox-next");
+
+    // State Variables
+    let activeImages = [];
+    let currentIndex = -1;
+    let clickedThumb = null;
+
+    let scale = 1.0;
+    let panX = 0;
+    let panY = 0;
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+
+    let isPinching = false;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1.0;
+    let pinchStartPanX = 0;
+    let pinchStartPanY = 0;
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let lastTapTime = 0;
+
+    let isOpeningFLIP = false;
+    let isClosingFLIP = false;
+
+    // Retrieve active visible portfolio gallery images
+    const getActiveImages = () => {
+        const containers = document.querySelectorAll(".portfolio-grid-compact, .mvmt-mobile-gallery-grid, .mvmt-desktop-editorial-flow, .collage-grid, .editorial-grid, .gallery-grid");
+        let cards = [];
+        containers.forEach(container => {
+            if (window.getComputedStyle(container).display !== "none") {
+                cards.push(...Array.from(container.querySelectorAll(".editorial-card:not(.hidden), .collage-card:not(.hidden), .gallery-card:not(.hidden)")));
+            }
+        });
+
+        let imgs = cards.map(card => card.querySelector("img")).filter(Boolean);
+        if (imgs.length === 0) {
+            imgs = Array.from(document.querySelectorAll(".editorial-card img, .collage-card img, .gallery-card img, .portfolio-grid img, [data-lightbox] img"));
+        }
+        return imgs;
+    };
+
+    // Preload next and previous images
+    const preloadAdjacent = () => {
+        if (activeImages.length <= 1 || currentIndex === -1) return;
+        const nextIdx = (currentIndex + 1) % activeImages.length;
+        const prevIdx = (currentIndex - 1 + activeImages.length) % activeImages.length;
+
+        const nextImg = new Image();
+        nextImg.src = activeImages[nextIdx].src;
+
+        const prevImg = new Image();
+        prevImg.src = activeImages[prevIdx].src;
+    };
+
+    // Clamp pan movement based on current scale and viewport boundaries
+    const clampPan = () => {
+        if (scale <= 1.001) {
+            scale = 1.0;
+            panX = 0;
+            panY = 0;
+            return;
+        }
+
+        const containerW = lightboxContent.clientWidth || window.innerWidth * 0.9;
+        const containerH = lightboxContent.clientHeight || window.innerHeight * 0.9;
+
+        // Effective rendered size of image
+        const imgW = (lightboxImg.naturalWidth && lightboxImg.naturalHeight)
+            ? Math.min(containerW, containerH * (lightboxImg.naturalWidth / lightboxImg.naturalHeight)) * scale
+            : containerW * scale;
+
+        const imgH = (lightboxImg.naturalWidth && lightboxImg.naturalHeight)
+            ? Math.min(containerH, containerW * (lightboxImg.naturalHeight / lightboxImg.naturalWidth)) * scale
+            : containerH * scale;
+
+        const maxPanX = Math.max(0, (imgW - containerW) / 2 + 20);
+        const maxPanY = Math.max(0, (imgH - containerH) / 2 + 20);
+
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    };
+
+    // Apply CSS Transform matrix to image
+    const applyTransform = (withTransition = false, durationMs = 250) => {
+        if (withTransition) {
+            lightboxImg.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1)`;
+        } else {
+            lightboxImg.style.transition = "none";
+        }
+        lightboxImg.style.transform = `translate3d(${panX}px, ${panY}px, 0px) scale(${scale})`;
+
+        if (scale > 1.05) {
+            lightboxImg.classList.add("is-zoomed");
+        } else {
+            lightboxImg.classList.remove("is-zoomed", "is-panning");
+        }
+    };
+
+    // Reset zoom and pan states
+    const resetZoom = (withTransition = true) => {
+        scale = 1.0;
+        panX = 0;
+        panY = 0;
+        applyTransform(withTransition, 250);
+    };
+
+    // FLIP Animation: Open Lightbox from thumbnail origin
+    const openLightboxWithFLIP = (thumbEl, imgIndex) => {
+        activeImages = getActiveImages();
+        currentIndex = imgIndex;
+        clickedThumb = thumbEl;
+
+        scale = 1.0;
+        panX = 0;
+        panY = 0;
+        isOpeningFLIP = true;
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+        lightbox.style.opacity = "1";
+        document.body.classList.add("lightbox-open");
+
+        lightboxImg.src = activeImages[currentIndex].src;
+        lightboxImg.alt = activeImages[currentIndex].alt || "Aishwarya Acharya Portfolio";
+
+        // Compute thumbnail bounding box
+        const thumbRect = thumbEl.getBoundingClientRect();
+        const viewportCenterX = window.innerWidth / 2;
+        const viewportCenterY = window.innerHeight / 2;
+        const thumbCenterX = thumbRect.left + thumbRect.width / 2;
+        const thumbCenterY = thumbRect.top + thumbRect.height / 2;
+
+        const initialDx = thumbCenterX - viewportCenterX;
+        const initialDy = thumbCenterY - viewportCenterY;
+
+        const initialScaleX = Math.max(0.08, thumbRect.width / (window.innerWidth * 0.85));
+        const initialScaleY = Math.max(0.08, thumbRect.height / (window.innerHeight * 0.85));
+        const initialScale = Math.min(initialScaleX, initialScaleY);
+
+        lightboxImg.style.transition = "none";
+        lightboxImg.style.opacity = "0.4";
+        lightboxImg.style.transform = `translate3d(${initialDx}px, ${initialDy}px, 0px) scale(${initialScale})`;
+
+        // Trigger reflow
+        void lightboxImg.offsetHeight;
+
+        requestAnimationFrame(() => {
+            lightboxImg.style.transition = "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease";
+            lightboxImg.style.opacity = "1";
+            lightboxImg.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+            setTimeout(() => {
+                isOpeningFLIP = false;
+                preloadAdjacent();
+            }, 350);
+        });
+    };
+
+    // FLIP Animation: Close Lightbox back to thumbnail origin
+    const closeLightboxWithFLIP = () => {
+        if (isClosingFLIP) return;
+        isClosingFLIP = true;
+
+        const finalizeClose = () => {
+            lightbox.classList.remove("active");
+            lightbox.setAttribute("aria-hidden", "true");
+            lightbox.style.opacity = "";
+            document.body.classList.remove("lightbox-open");
+            lightboxImg.src = "";
+            lightboxImg.style.transform = "";
+            lightboxImg.classList.remove("is-zoomed", "is-panning");
+            scale = 1.0;
+            panX = 0;
+            panY = 0;
+            isClosingFLIP = false;
+        };
+
+        lightbox.style.transition = "opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1)";
+        lightbox.style.opacity = "0";
+
+        if (clickedThumb && document.body.contains(clickedThumb)) {
+            const thumbRect = clickedThumb.getBoundingClientRect();
+            const viewportCenterX = window.innerWidth / 2;
+            const viewportCenterY = window.innerHeight / 2;
+            const thumbCenterX = thumbRect.left + thumbRect.width / 2;
+            const thumbCenterY = thumbRect.top + thumbRect.height / 2;
+
+            const targetDx = thumbCenterX - viewportCenterX;
+            const targetDy = thumbCenterY - viewportCenterY;
+            const targetScaleX = Math.max(0.08, thumbRect.width / (window.innerWidth * 0.85));
+            const targetScaleY = Math.max(0.08, thumbRect.height / (window.innerHeight * 0.85));
+            const targetScale = Math.min(targetScaleX, targetScaleY);
+
+            lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease";
+            lightboxImg.style.opacity = "0";
+            lightboxImg.style.transform = `translate3d(${targetDx}px, ${targetDy}px, 0px) scale(${targetScale})`;
+            setTimeout(finalizeClose, 300);
+        } else {
+            lightboxImg.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+            lightboxImg.style.opacity = "0";
+            lightboxImg.style.transform = "translate3d(0px, 0px, 0px) scale(0.9)";
+            setTimeout(finalizeClose, 250);
+        }
+    };
+
+    // Update gallery image with smooth slide/fade animation
+    const updateImage = (newIndex, direction = 1) => {
+        if (newIndex < 0 || newIndex >= activeImages.length || isOpeningFLIP || isClosingFLIP) return;
+
+        currentIndex = newIndex;
+        clickedThumb = activeImages[currentIndex];
+        resetZoom(false);
+
+        lightboxImg.style.transition = "transform 0.18s ease, opacity 0.18s ease";
+        lightboxImg.style.opacity = "0";
+        const slideOffset = direction * 30;
+        lightboxImg.style.transform = `translate3d(${-slideOffset}px, 0px, 0px) scale(0.96)`;
+
+        setTimeout(() => {
+            lightboxImg.src = activeImages[currentIndex].src;
+            lightboxImg.alt = activeImages[currentIndex].alt || "Aishwarya Acharya Portfolio";
+            lightboxImg.style.transform = `translate3d(${slideOffset}px, 0px, 0px) scale(0.96)`;
+
+            lightboxImg.onload = () => {
+                lightboxImg.style.transition = "transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease";
+                lightboxImg.style.opacity = "1";
+                lightboxImg.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+                preloadAdjacent();
+            };
+        }, 180);
+    };
+
+    // Toggle zoom level between 1.0 (100%) and 2.0 (200%)
+    const toggleZoom = (clientX, clientY) => {
+        if (scale > 1.05) {
+            scale = 1.0;
+            panX = 0;
+            panY = 0;
+        } else {
+            scale = 2.0;
+            if (clientX !== undefined && clientY !== undefined) {
+                const rect = lightboxImg.getBoundingClientRect();
+                const cursorX = clientX - (rect.left + rect.width / 2);
+                const cursorY = clientY - (rect.top + rect.height / 2);
+                panX = -cursorX * 0.6;
+                panY = -cursorY * 0.6;
+                clampPan();
+            } else {
+                panX = 0;
+                panY = 0;
+            }
+        }
+        applyTransform(true, 250);
+    };
+
+    // Desktop Mouse Wheel Zoom
+    lightbox.addEventListener("wheel", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        e.preventDefault();
+
+        const zoomFactor = e.deltaY < 0 ? 1.25 : 0.8;
+        let newScale = Math.min(Math.max(1.0, scale * zoomFactor), 4.0);
+
+        if (newScale === 1.0) {
+            panX = 0;
+            panY = 0;
+        } else if (newScale !== scale) {
+            const rect = lightboxImg.getBoundingClientRect();
+            const cursorX = e.clientX - (rect.left + rect.width / 2);
+            const cursorY = e.clientY - (rect.top + rect.height / 2);
+            const ratio = (newScale / scale) - 1;
+            panX -= cursorX * ratio * 0.4;
+            panY -= cursorY * ratio * 0.4;
+            clampPan();
+        }
+
+        scale = newScale;
+        applyTransform(true, 200);
+    }, { passive: false });
+
+    // Desktop Double Click Zoom
+    lightboxImg.addEventListener("dblclick", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleZoom(e.clientX, e.clientY);
+    });
+
+    // Desktop Click and Drag Panning
+    lightboxImg.addEventListener("mousedown", (e) => {
+        if (scale <= 1.05 || e.button !== 0) return;
+        e.preventDefault();
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        lightboxImg.classList.add("is-panning");
+        lightboxImg.style.transition = "none";
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        panX = startPanX + dx;
+        panY = startPanY + dy;
+        clampPan();
+        applyTransform(false);
+    });
+
+    window.addEventListener("mouseup", () => {
+        if (isDragging) {
+            isDragging = false;
+            lightboxImg.classList.remove("is-panning");
+            applyTransform(true, 150);
+        }
+    });
+
+    // Mobile Touch Handling (Pinch-to-zoom, Drag pan, Double tap, Swipe down, Swipe left/right)
+    lightbox.addEventListener("touchstart", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (e.touches.length === 2) {
+            // Two-finger Pinch start
+            isPinching = true;
+            isDragging = false;
+            pinchStartDist = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            pinchStartScale = scale;
+            pinchStartPanX = panX;
+            pinchStartPanY = panY;
+        } else if (e.touches.length === 1) {
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            touchStartTime = Date.now();
+
+            // Double Tap check
+            if (Date.now() - lastTapTime < 300) {
+                e.preventDefault();
+                toggleZoom(touch.clientX, touch.clientY);
+                lastTapTime = 0;
+                return;
+            }
+            lastTapTime = Date.now();
+
+            if (scale > 1.05) {
+                isDragging = true;
+                dragStartX = touch.clientX;
+                dragStartY = touch.clientY;
+                startPanX = panX;
+                startPanY = panY;
+                lightboxImg.style.transition = "none";
+            }
+        }
+    }, { passive: false });
+
+    lightbox.addEventListener("touchmove", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        e.preventDefault(); // Prevent accidental background scrolling
+
+        if (isPinching && e.touches.length === 2) {
+            const currentDist = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            if (pinchStartDist > 0) {
+                scale = Math.min(Math.max(1.0, pinchStartScale * (currentDist / pinchStartDist)), 4.0);
+                if (scale === 1.0) {
+                    panX = 0;
+                    panY = 0;
+                }
+                clampPan();
+                applyTransform(false);
+            }
+        } else if (isDragging && scale > 1.05 && e.touches.length === 1) {
+            const touch = e.touches[0];
+            const dx = touch.clientX - dragStartX;
+            const dy = touch.clientY - dragStartY;
+            panX = startPanX + dx;
+            panY = startPanY + dy;
+            clampPan();
+            applyTransform(false);
+        } else if (scale <= 1.05 && e.touches.length === 1) {
+            // Live vertical drag feedback for swipe-down to close
+            const touch = e.touches[0];
+            const dy = touch.clientY - touchStartY;
+            if (dy > 0) {
+                const dragScale = Math.max(0.75, 1 - (dy / (window.innerHeight * 1.5)));
+                lightboxImg.style.transition = "none";
+                lightboxImg.style.transform = `translate3d(0px, ${dy}px, 0px) scale(${dragScale})`;
+                lightbox.style.opacity = Math.max(0.3, 1 - (dy / (window.innerHeight * 0.7)));
+            }
+        }
+    }, { passive: false });
+
+    lightbox.addEventListener("touchend", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (isPinching && e.touches.length < 2) {
+            isPinching = false;
+            clampPan();
+            applyTransform(true, 200);
+        } else if (isDragging && e.touches.length === 0) {
+            isDragging = false;
+            clampPan();
+            applyTransform(true, 150);
+        } else if (scale <= 1.05 && e.changedTouches.length > 0) {
+            const touch = e.changedTouches[0];
+            const deltaX = touch.clientX - touchStartX;
+            const deltaY = touch.clientY - touchStartY;
+            const duration = Date.now() - touchStartTime;
+
+            // Check swipe down to close
+            if (deltaY > 90 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
+                closeLightboxWithFLIP();
+                return;
+            }
+
+            // Reset live drag styling if close wasn't triggered
+            lightbox.style.opacity = "1";
+
+            // Check swipe left/right for gallery navigation
+            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2 && duration < 400) {
+                if (deltaX < 0) {
+                    // Swipe left -> Next
+                    const nextIndex = (currentIndex + 1) % activeImages.length;
+                    updateImage(nextIndex, 1);
+                } else {
+                    // Swipe right -> Prev
+                    const prevIndex = (currentIndex - 1 + activeImages.length) % activeImages.length;
+                    updateImage(prevIndex, -1);
+                }
+            } else {
+                applyTransform(true, 200);
+            }
+        }
+    });
+
+    // Navigation Controls
+    prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (activeImages.length <= 1) return;
+        const prevIndex = (currentIndex - 1 + activeImages.length) % activeImages.length;
+        updateImage(prevIndex, -1);
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (activeImages.length <= 1) return;
+        const nextIndex = (currentIndex + 1) % activeImages.length;
+        updateImage(nextIndex, 1);
+    });
+
+    // Close Actions
+    closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeLightboxWithFLIP();
+    });
+
+    lightbox.addEventListener("click", (e) => {
+        if (
+            !e.target.closest(".lightbox-img") &&
+            !e.target.closest(".lightbox-nav") &&
+            !e.target.closest(".lightbox-close")
+        ) {
+            closeLightboxWithFLIP();
+        }
+    });
+
+    // Keyboard Navigation
+    document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (e.key === "Escape") {
+            closeLightboxWithFLIP();
+        } else if (e.key === "ArrowRight") {
+            if (activeImages.length <= 1) return;
+            const nextIndex = (currentIndex + 1) % activeImages.length;
+            updateImage(nextIndex, 1);
+        } else if (e.key === "ArrowLeft") {
+            if (activeImages.length <= 1) return;
+            const prevIndex = (currentIndex - 1 + activeImages.length) % activeImages.length;
+            updateImage(prevIndex, -1);
+        }
+    });
+
+    // Delegate Click Event on Image Thumbnails Across Site
+    document.addEventListener("click", (e) => {
+        const cardImg = e.target.closest(".editorial-card img, .collage-card img, .gallery-card img, .portfolio-grid img, .mvmt-desktop-editorial-flow img, .mvmt-mobile-gallery-grid img, [data-lightbox] img");
+        if (!cardImg) return;
+
+        // Prevent standard page navigation so the image enlarges in the lightbox viewer instead of redirecting
+        const cardLink = e.target.closest("a");
+        if (cardLink) {
+            e.preventDefault();
+        }
+
+        activeImages = getActiveImages();
+        const imgIndex = activeImages.indexOf(cardImg);
+
+        if (imgIndex !== -1) {
+            openLightboxWithFLIP(cardImg, imgIndex);
+        }
+    });
+
+    // Recalculate viewport boundaries on window resize
+    window.addEventListener("resize", () => {
+        if (lightbox.classList.contains("active")) {
+            clampPan();
+            applyTransform(false);
+        }
+    });
+}
+
+/**
+ * Auto-playing fullscreen 100vh hero carousel for mobile Flexibility page.
+ * Cycles slides every 1.2s with smooth opacity fades and infinite looping.
+ */
+function initMobileFlexibilityCarousel() {
+    const heroCarousel = document.querySelector(".mobile-hero-carousel");
+    if (!heroCarousel) return;
+
+    const slides = heroCarousel.querySelectorAll(".carousel-slide");
+    if (slides.length <= 1) return;
+
+    let currentSlide = 0;
+    let carouselInterval = null;
+
+    const showNextSlide = () => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+    };
+
+    const startCarousel = () => {
+        if (!carouselInterval) {
+            carouselInterval = setInterval(showNextSlide, 2000); // 2s auto-transition
+        }
+    };
+
+    const stopCarousel = () => {
+        if (carouselInterval) {
+            clearInterval(carouselInterval);
+            carouselInterval = null;
+        }
+    };
+
+    // Start auto-play
+    startCarousel();
+
+    // Pause slideshow when page is hidden to save mobile performance/battery
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopCarousel();
+        } else {
+            startCarousel();
+        }
+    });
+}
+

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA MODELS | Premium Fashion Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "surface": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#4c4546",
+                        "background": "#f9f9f9",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "24px",
+                        "margin-desktop": "80px",
+                        "gutter": "32px",
+                        "section-gap": "200px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bodoni Moda"],
+                        "display-md": ["Bodoni Moda"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "quote": ["Bodoni Moda"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .lazy-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1), transform 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .lazy-fade.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .image-zoom-container:hover img {
+            transform: scale(1.05);
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .letter-spacing-widest {
+            letter-spacing: 0.3em;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 nav-blur border-b border-outline-variant/30 transition-all duration-700">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-8 max-w-container-max mx-auto">
+<a class="font-display-md text-2xl md:text-3xl text-primary tracking-tighter hover:opacity-50 transition-opacity duration-500" href="#">
+            AURA MODELS
+        </a>
+<!-- Desktop Nav -->
+<ul class="hidden md:flex items-center space-x-12">
+<li><a class="font-label-caps text-[11px] tracking-[0.2em] text-primary border-b border-primary pb-1" href="#">HOME</a></li>
+<li><a class="font-label-caps text-[11px] tracking-[0.2em] text-secondary hover:text-primary transition-colors duration-500" href="#portfolio">PORTFOLIO</a></li>
+<li><a class="font-label-caps text-[11px] tracking-[0.2em] text-secondary hover:text-primary transition-colors duration-500" href="#movement">MOVEMENT</a></li>
+<li><a class="font-label-caps text-[11px] tracking-[0.2em] text-secondary hover:text-primary transition-colors duration-500" href="#about">ABOUT</a></li>
+<li><a class="font-label-caps text-[11px] tracking-[0.2em] text-secondary hover:text-primary transition-colors duration-500" href="#contact">CONTACT</a></li>
+</ul>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-black">
+<!-- Cinematic Background -->
+<div class="absolute inset-0 opacity-80 parallax-bg" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuzsZ1l3QSfproKYuVlMgiIIcqyLudq6NrEHXUhucDNVJugAUOoUI2kT5v1e92-CKjrYlOL8vODdctlB_ge3xymcx3tH6DL9Tqj957cHa-F4eW3IqvEX1Wp4YWEGTExwRdDL2qB6v16-QyGhYNM-3NyllUCJV0D4wisUJn95rOw8RQZBswN2TZSyYeBJ4AS15eR7s_1VcRpyRNh5b-M9y3xw8LoRaqLJVFh9v_905f-HHYp7jiMeIrB5bY');"></div>
+<div class="relative z-10 text-center flex flex-col items-center px-margin-mobile">
+<h1 class="font-display-lg text-[80px] md:text-[140px] text-on-primary leading-none mb-4 tracking-tight lazy-fade">AURA</h1>
+<p class="font-body-lg text-[12px] md:text-[14px] text-on-primary mb-16 tracking-[0.6em] uppercase opacity-80 lazy-fade delay-200">FASHION MODEL</p>
+<a class="inline-flex items-center justify-center px-12 py-5 border border-on-primary/40 text-on-primary font-label-caps text-[10px] tracking-[0.3em] hover:bg-on-primary hover:text-primary transition-all duration-700 lazy-fade delay-500" href="#portfolio">
+            VIEW PORTFOLIO
+        </a>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center lazy-fade delay-1000">
+<span class="font-label-caps text-[9px] tracking-[0.4em] text-on-primary/60 mb-6 uppercase">Scroll</span>
+<div class="w-[1px] h-20 bg-gradient-to-b from-on-primary/60 to-transparent"></div>
+</div>
+</header>
+<!-- Portfolio Section -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap" id="portfolio">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-32 gap-12">
+<div class="max-w-2xl">
+<h2 class="font-display-md text-5xl md:text-7xl text-primary mb-8">Selected Works</h2>
+<p class="font-body-lg text-lg text-secondary leading-relaxed max-w-md">A refined collection spanning high-fashion editorials, global campaigns, and avant-garde portraits.</p>
+</div>
+<!-- Category Filters -->
+<div class="flex flex-wrap gap-8 border-b border-outline-variant/30 pb-6 w-full md:w-auto">
+<button class="font-label-caps text-[11px] tracking-widest text-primary border-b border-primary pb-1">ALL</button>
+<button class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-colors">EDITORIAL</button>
+<button class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-colors">COMMERCIAL</button>
+<button class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-colors">PORTRAITS</button>
+<button class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-colors">RUNWAY</button>
+</div>
+</div>
+<!-- Asymmetrical Magazine Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-y-32 gap-x-gutter">
+<!-- Item 1: Large Editorial -->
+<div class="md:col-span-7 flex flex-col group cursor-pointer lazy-fade">
+<div class="relative w-full overflow-hidden bg-surface-variant aspect-[4/5] mb-8 image-zoom-container">
+<img alt="Vogue Italia Editorial" class="w-full h-full object-cover transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvBqpt56gbiwvmAfPjxoWRPc6zPsc6ICVtG5qOwEmUZYd7UCgeOYlBEwYKAAe7Kury6EhsnBvMpUW3s78oRVZKWdXZk8IEuzIziB-IyDhMKMI3QhIYrUP5mY_75r4Ft2DuUEUwTOnTLp9GHDHHGyLWZYX7Q8oQSynzCfwRpT_wz-htoSYSR0qNGxpNb3w-lnCkvAHVdhgep5rVCbB8zQB2ozzOEWdLrL6-XfDywFv0AVAdNYuDdmJ4ctbqcvNhs6rxp_p6GZyOLDg"/>
+</div>
+<div class="flex justify-between items-baseline border-t border-outline-variant/20 pt-4">
+<h3 class="font-body-md text-sm font-semibold tracking-wide text-primary uppercase">Vogue Italia</h3>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Editorial / 2023</span>
+</div>
+</div>
+<!-- Item 2: Offset Runway -->
+<div class="md:col-span-4 md:col-start-9 flex flex-col mt-0 md:mt-48 group cursor-pointer lazy-fade">
+<div class="relative w-full overflow-hidden bg-surface-variant aspect-[3/4] mb-8 image-zoom-container">
+<img alt="Paris Fashion Week Runway" class="w-full h-full object-cover transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRUhtGHaKITd5WIgdVznksxB4JI_i-5_pmnqAOYu129yFmxYL6fgA-H4CyfRFLY2i2JKOlU3iGbE0nkRo_qqnG4UYC1JpEBL9R0Pt_vw3FbEeHRfF0Rg0cVWlMcd8u7af4ni8FECM-zGLeIoU2SFjfYBYlrgLQsxcWX73l6A-LlcizX8hHUKbxIoHvyiCIjhWuo4UnWk0jUVI2s2TooilCIVb89b52v0l92HkoIVH19QWSdKzsP0QYDl9WyU93BPCghEkjn2g8i5A"/>
+</div>
+<div class="flex justify-between items-baseline border-t border-outline-variant/20 pt-4">
+<h3 class="font-body-md text-sm font-semibold tracking-wide text-primary uppercase">Paris Fashion Week</h3>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Runway / SS24</span>
+</div>
+</div>
+<!-- Item 3: Wide Campaign -->
+<div class="md:col-span-12 flex flex-col mt-16 group cursor-pointer lazy-fade">
+<div class="relative w-full overflow-hidden bg-surface-variant aspect-[21/9] mb-8 image-zoom-container">
+<img alt="Desert Mirage Campaign" class="w-full h-full object-cover transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0WmnKyUivgKync14K9SXPj7tl39uomlvl63I_zexmJPglXvroSV16fzF_g3QJ_4cdcaCMGBkRM6gdvrDvob-5cXHUhqfOV67QHtXvuzP5AUkQjAs0OLUr9TwJ9y4giYga8TiCbHzT7nol7EDoVK9eTlVvCxNZg655Sfahz18q8IyXXttFMgSfUmChpcdm9aresVt6gcx5U0rn3KSP1Bq-lV8_58hEJp8E_aAL8c5CxgpK-egEYm6mlhgM1-xM73x0rROQI4sH-fM"/>
+</div>
+<div class="flex justify-between items-baseline border-t border-outline-variant/20 pt-4">
+<h3 class="font-body-md text-sm font-semibold tracking-wide text-primary uppercase">Desert Mirage Campaign</h3>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Commercial / FW23</span>
+</div>
+</div>
+<!-- Item 4: Portrait -->
+<div class="md:col-span-5 flex flex-col mt-16 group cursor-pointer lazy-fade">
+<div class="relative w-full overflow-hidden bg-surface-variant aspect-[4/5] mb-8 image-zoom-container">
+<img alt="L'Officiel Beauty" class="w-full h-full object-cover transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmu1qqP3aa9kuunpGlxhlv_tZUuUN4kg5a4Cq4DYK3g5IAZ8tXoMVXoDoigUVGKzttsK7ZSQlBwGn6fg_geXmnzU7K9O6oKTuR47P4tZDSOY0k4lrieO6yUm02o2rr0LtGjITRTWxHY45O2QtRfX4Q9CzGgQs4feaYhwGxdxVJzeQXLO824qLSeu6WkNphvHMRlvOfn3xwsU6vAm_izf2d1iCyble9wEEMRZ07Se9MH18uqVAuUQKNBXHnFTAb_iARf4bCG8cCLog"/>
+</div>
+<div class="flex justify-between items-baseline border-t border-outline-variant/20 pt-4">
+<h3 class="font-body-md text-sm font-semibold tracking-wide text-primary uppercase">L'Officiel Beauty</h3>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Portraits / 2024</span>
+</div>
+</div>
+<!-- Item 5: Quote & Bio Link -->
+<div class="md:col-span-6 md:col-start-7 flex flex-col justify-center mt-16 md:pl-24 lazy-fade">
+<h3 class="font-quote text-3xl md:text-4xl text-primary mb-12 italic leading-relaxed font-light">
+                "The camera captures more than just form; it captures the silent narrative between the subject and the space."
+            </h3>
+<a class="inline-flex items-center text-primary font-label-caps text-[11px] tracking-[0.2em] group transition-opacity" href="#about">
+                READ FULL BIOGRAPHY 
+                <span class="material-symbols-outlined ml-4 text-lg transition-transform group-hover:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-48 flex justify-center w-full lazy-fade">
+<a class="px-16 py-5 bg-primary text-on-primary font-label-caps text-[10px] tracking-[0.4em] hover:bg-zinc-800 transition-all duration-700 uppercase" href="#">
+            Load More Archives
+        </a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full bg-white border-t border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-24">
+<div class="flex flex-col md:flex-row justify-between items-start gap-20">
+<div class="flex flex-col">
+<span class="font-display-md text-5xl text-primary mb-6 tracking-tighter">AURA MODELS</span>
+<p class="font-label-caps text-[9px] tracking-[0.3em] text-secondary uppercase">
+                    © 2024 Aura Model Management. All Rights Reserved.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-x-24 gap-y-8">
+<div class="flex flex-col space-y-4">
+<a class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-all duration-500" href="#">INSTAGRAM</a>
+<a class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-all duration-500" href="#">MODELS.COM</a>
+<a class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-all duration-500" href="#">VOGUE</a>
+</div>
+<div class="flex flex-col space-y-4">
+<a class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-all duration-500" href="#">CONTACT</a>
+<a class="font-label-caps text-[11px] tracking-widest text-secondary hover:text-primary transition-all duration-500" href="#">PRIVACY</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll('.lazy-fade');
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // Simple Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-8');
+                nav.classList.add('bg-white/80');
+            } else {
+                nav.classList.add('py-8');
+                nav.classList.remove('py-4');
+                nav.classList.remove('bg-white/80');
+            }
+        });
+    });
+</script>
+</body></html>

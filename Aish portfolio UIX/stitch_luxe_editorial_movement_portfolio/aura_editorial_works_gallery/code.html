@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA MODELS - PORTFOLIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed": "#e5e2e1",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-container": "#5f6161",
+                        "background": "#f9f9f9",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "surface": "#f9f9f9",
+                        "on-error-container": "#93000a",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#1c1b1b",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary": "#000000",
+                        "on-background": "#1a1c1c",
+                        "on-primary-container": "#848484",
+                        "surface-dim": "#dadada",
+                        "secondary-container": "#dcdddd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface": "#1a1c1c",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "error-container": "#ffdad6",
+                        "outline": "#7e7576",
+                        "on-tertiary-container": "#858383",
+                        "surface-container-low": "#f3f3f4",
+                        "inverse-on-surface": "#f0f1f1",
+                        "primary-container": "#1b1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bodoni Moda"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Bodoni Moda"],
+                        "display-md": ["Bodoni Moda"],
+                        "body-lg": ["Inter"],
+                        "quote": ["Bodoni Moda"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["84px", { "lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "display-md": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "36px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .lazy-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .lazy-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .img-zoom-hover {
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .group:hover .img-zoom-hover {
+            transform: scale(1.05);
+        }
+        .filter-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .filter-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.4s ease;
+        }
+        .filter-link:hover::after, .filter-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-surface text-primary antialiased font-body-md selection:bg-tertiary selection:text-on-tertiary">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/95 border-b border-outline-variant backdrop-blur-md">
+<div class="flex justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-display-md text-headline-lg text-primary tracking-tighter hover:opacity-70 transition-opacity duration-300" href="#">AURA MODELS</a>
+<div class="hidden md:flex gap-8 items-center font-label-caps text-label-caps">
+<a class="text-secondary hover:text-primary transition-colors" href="#">HOME</a>
+<a class="text-primary border-b border-primary pb-1 cursor-pointer" href="#">PORTFOLIO</a>
+<a class="text-secondary hover:text-primary transition-colors" href="#">MOVEMENT</a>
+<a class="text-secondary hover:text-primary transition-colors" href="#">ABOUT</a>
+<a class="text-secondary hover:text-primary transition-colors" href="#">CONTACT</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-40 pb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Minimalist Filter Navigation -->
+<header class="mb-20">
+<h1 class="font-display-md text-display-md mb-12 tracking-tight">Portfolio</h1>
+<div class="flex flex-wrap gap-x-12 gap-y-4 font-label-caps text-label-caps tracking-[0.2em]">
+<a class="filter-link active text-primary" href="#">ALL</a>
+<a class="filter-link text-secondary hover:text-primary transition-colors" href="#">EDITORIAL</a>
+<a class="filter-link text-secondary hover:text-primary transition-colors" href="#">COMMERCIAL</a>
+<a class="filter-link text-secondary hover:text-primary transition-colors" href="#">RUNWAY</a>
+<a class="filter-link text-secondary hover:text-primary transition-colors" href="#">PORTRAITS</a>
+</div>
+</header>
+<!-- Magazine-style Asymmetrical Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Item 1: Large Featured -->
+<div class="md:col-span-8 group cursor-pointer mb-24">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-high">
+<img alt="High-end fashion editorial" class="w-full h-full object-cover img-zoom-hover lazy-fade" src="https://lh3.googleusercontent.com/aida/AP1WRLuIYgiW5fz0cybpT0g96iSQY_3_LBTVLpsa2XHyTHhlgl-MkAy6ygP68B1bCxvckqeKlRM3xHnD0vDdZDTdJYWPz8K9GOOnDho7MrKAQuAm5GqZiueCD7csj8OsYNJRi0MgWyYs1uaZYc4LfBOr3tZVbRwM9a0k4KYqy5UlgLDrPFJ394pPtR_GV7FzoTImVlRxtQd5UFjheHd-aEQvVMLw43WnQ-GHw3sLcb5SB6LpI16LkwoVnymfrw"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary">Elena V.</h2>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Editorial / Paris</span>
+</div>
+</div>
+<!-- Item 2: Slim Portrait -->
+<div class="md:col-span-4 group cursor-pointer md:pt-32 mb-24">
+<div class="relative overflow-hidden aspect-[3/4] bg-surface-container-high">
+<img class="w-full h-full object-cover img-zoom-hover lazy-fade" data-alt="Black and white portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxgSk66OoV6Og_fUBqFNoL2DOGHIlSsLqOD4S_HG0KfW5BY7luEjrVpWsrfU91BvFxtDVDTkix_iONyZaP6g5K4I8zLYs4aUdEPioS-f88ZHR-pJgHd4MDop6851w0SxuxSIfyaIXFtLV4AKdKHIX9pI7L8VRmL20ZTOqOlT8k0rugEhugqGGmF4tt7L-T85yUhzbfM12y5NYjw-qtaL8UqXESNiHa3pf8Ep26vcdFzwuVp4j0N399yNXwXTbeP__VrPs6gZ8Yl7U"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary">Sasha K.</h2>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Portraits / London</span>
+</div>
+</div>
+<!-- Item 3: Runway Landscape -->
+<div class="md:col-span-12 group cursor-pointer mb-24">
+<div class="relative overflow-hidden aspect-[21/9] bg-surface-container-high">
+<img alt="Commercial campaign" class="w-full h-full object-cover img-zoom-hover lazy-fade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvk547bbahRQxxhqUuaSrcytC-1tIEuSU5y5Aj0k-2VW5ck_36AoV-ETeRVRsnnovKpHR_MhLKawgNWFMcUG1aee-4eHLfrsE6TH4m5clGsgBCIKc7jZFIEjiv0FTTi-lvJTcZUenvI7TxqvGUjdPaBMi5ww5-vwrEbCE0uOdQb4ychTNt3x-cXkkM5AIVm3xDqKj1nr_mW7MmDAQJ3obSVDlFeZFb-a1GQ3WdCutunOd_0pa5rVFHV872UFooBr1I7cpd6CiYD3Y"/>
+<div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary">Campaign '24</h2>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Commercial / Milan</span>
+</div>
+</div>
+<!-- Item 4: Centered Focus -->
+<div class="md:col-span-6 md:col-start-4 group cursor-pointer mb-24">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-high">
+<img alt="Runway shot" class="w-full h-full object-cover img-zoom-hover lazy-fade" src="https://lh3.googleusercontent.com/aida/AP1WRLuPg_41wuiASksdx6AeE1_r6bOiKnOfgBOJc01OK8GUibAjQPjTm8oumA7n3gelKnmMKUuFAY4imUBRQVYCsv5ocbVfu5MUOmb1oz3nHuVZUqDmeDX-t0rrZ225ZXoQNG18j7xmmBOOkfHlM167-3CeKR8enTtwH_6Za3i8zWUbSRItWPzGWxzB-g7Kqh2v9lU1dAFjGdmEUUxs4DmoPYMR6ihRV5062Yd7u3TSv1jAUnE9-dfFCN9gYw"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary">Malik O.</h2>
+<span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Runway / New York</span>
+</div>
+</div>
+<!-- Item 5, 6, 7: Detail Triptych -->
+<div class="md:col-span-4 group cursor-pointer mb-12">
+<div class="relative overflow-hidden aspect-square bg-surface-container-high">
+<img class="w-full h-full object-cover img-zoom-hover lazy-fade" data-alt="Detail shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcjtVWvUc0-DPchFFGuS9BUpuWHZ1BFJ8xdSO8_QV_3_lmVEOCmdZ4Y9v7V85H80TVTzunYEzfrV2iYFaOg1_l_6zmPbxHOCEgmqQg-UG-quLzYS7c0239YIQ9NjLwf3GoD4QzT9aOtvkakXe-irRo7BGUxc21O-ZhZBhgkbwL2bQ5GQt7vqlqZYNI2WGuyWq5VyLwlAE-9DJYV9LQpAyKcV1guYt7GdBh44eAnb4Z1h5m5lGXjk-C50ox-DjRGTVem4EaFtXLvlk"/>
+</div>
+<div class="mt-4">
+<p class="font-label-caps text-[11px] tracking-widest text-primary uppercase">Details</p>
+</div>
+</div>
+<div class="md:col-span-4 group cursor-pointer mb-12">
+<div class="relative overflow-hidden aspect-square bg-surface-container-high">
+<img class="w-full h-full object-cover img-zoom-hover lazy-fade" data-alt="Structure shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnffghTud9aw3nTJT0vlnal8LDXtDo4G5lh2DMrOJWlxLX6FwM_7KTtMW49pDCJPKlclOreBri0mppQHruSXTKKoh9Pk0Ea5YkNveKNpRX4YO6czw0_7YR7a-GIPnTvtrW6kF7sSjKr6RhDm3x_RGiVT6UmV7n3JGxmFJ-uuCSyY0AQ0pGdsEu6PY578zzWcCgqtDZpiYnCeuV3A9M1owvWkTuDeEgOZeIfktpYyKMm_jU96CCoBwKXgPzQDSjirnmRKWTIu_dwg8"/>
+</div>
+<div class="mt-4">
+<p class="font-label-caps text-[11px] tracking-widest text-primary uppercase">Structure</p>
+</div>
+</div>
+<div class="md:col-span-4 group cursor-pointer mb-12">
+<div class="relative overflow-hidden aspect-square bg-surface-container-high">
+<img class="w-full h-full object-cover img-zoom-hover lazy-fade" data-alt="Motion shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATCsgsAHZf3hjYzgTxbZMzDfiDATUHyFRCxlnyvLVmLUI0FiomD5-7VcUrGgb15QbBS0DxOMBRrSv4tQSTAPJoQZTHb3atPM98I_1Lw31I_vhERfL6fBk2JbE9xMobB2C_w7-px9geKh7PvRnB-WK32mox1N938GKQusqkidLDzkNnGEwc4ghHryUPR6R57yRhPjXYfAEUl3207U5duAysCEfI8a23GeDUFXSoEk1jHauQempRXtIr7BvBUS6pC9A19WjwK_suq5I"/>
+</div>
+<div class="mt-4">
+<p class="font-label-caps text-[11px] tracking-widest text-primary uppercase">Motion</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-primary bg-surface">
+<div class="flex flex-col md:flex-row justify-between items-start px-margin-desktop py-20 gap-gutter max-w-container-max mx-auto">
+<div class="mb-8 md:mb-0">
+<a class="font-display-md text-display-md text-primary" href="#">AURA MODELS</a>
+<p class="font-label-caps text-label-caps text-secondary mt-4">
+                    © 2024 AURA MODEL MANAGEMENT. ALL RIGHTS RESERVED.
+                </p>
+</div>
+<div class="flex flex-wrap gap-8 font-label-caps text-label-caps text-secondary">
+<a class="hover:text-primary underline transition-all duration-300" href="#">INSTAGRAM</a>
+<a class="hover:text-primary underline transition-all duration-300" href="#">MODELS.COM</a>
+<a class="hover:text-primary underline transition-all duration-300" href="#">VOGUE</a>
+<a class="hover:text-primary underline transition-all duration-300" href="#">CONTACT</a>
+<a class="hover:text-primary underline transition-all duration-300" href="#">PRIVACY</a>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const images = document.querySelectorAll('.lazy-fade');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '50px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                imageObserver.observe(img);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Aishwarya Acharya</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .grayscale-portrait {
+            filter: grayscale(100%);
+            transition: var(--transition-slow);
+        }
+        .grayscale-portrait:hover {
+            filter: grayscale(0%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal loading preloader screen -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-monogram" data-profile="name">Aishwarya Acharya</div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Aishwarya Acharya Home"><img src="assets/images/logo.png" alt="Aishwarya Acharya Logo"></a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="flexibility.html" class="nav-link">Flexibility</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu -->
+    <div class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="portfolio.html" class="mobile-nav-link">Portfolio</a></li>
+            <li><a href="flexibility.html" class="mobile-nav-link">Flexibility</a></li>
+            <li><a href="about.html" class="mobile-nav-link active">About</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main style="padding-top: 100px;">
+        
+        <!-- 1. Hero Biography Storytelling Layout -->
+        <section class="container section-padding about-biography-section" style="padding-top: 40px;" aria-label="Biography Narrative">
+            <div class="editorial-grid">
+                
+                <!-- Left: Curated Portrait Image -->
+                <div class="col-7 relative overflow-hidden lazy-fade about-image-col">
+                    <div class="img-container about-portrait-container">
+                        <img src="assets/images/about.jpeg" alt="Aishwarya Acharya Editorial Portrait" class="about-portrait-img">
+                    </div>
+                </div>
+
+                <!-- Right: Model Profile details -->
+                <div class="col-4 col-start-9 lazy-fade delay-200 about-profile-col">
+                    <div class="about-profile-wrapper">
+                        <div>
+                            <h1 class="display-md" style="margin-top: 0; margin-bottom: 24px;" data-profile="name">Aishwarya Acharya</h1>
+                            
+                            <!-- Profile Specification List -->
+                            <dl class="profile-details-list">
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Height</dt>
+                                    <dd class="detail-value" data-profile="height">[Height]</dd>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Measurements</dt>
+                                    <dd class="detail-value" data-profile="measurements">[Measurements]</dd>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Hair Color</dt>
+                                    <dd class="detail-value" data-profile="hair">[Hair Color]</dd>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Eye Color</dt>
+                                    <dd class="detail-value" data-profile="eyes">[Eye Color]</dd>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Location</dt>
+                                    <dd class="detail-value" data-profile="location">[Location]</dd>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <dt class="detail-label">Languages</dt>
+                                    <dd class="detail-value">English, Hindi, Kannada</dd>
+                                </div>
+                                <div class="profile-detail-item profile-detail-item--stacked">
+                                    <dt class="detail-label">Movement Specialization</dt>
+                                    <dd class="detail-value">Editorial Movement &middot; Flexibility &middot; Expressive Posing &middot; Body Control</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. Editorial Statement Section -->
+        <section class="container" style="padding-bottom: 30px;" aria-label="Editorial Narrative Statement">
+            <div class="editorial-grid">
+                <div class="col-8 col-start-3 lazy-fade" style="border-top: 1px solid var(--border-color); padding-top: 24px; margin-top: 12px;">
+                    <p class="display-serif-quote" style="margin: 0;">
+                        An editorial model and movement artist presenting a refined approach to contemporary fashion imagery, defined by exceptional body control and expressive physical silhouettes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Core Capabilities Section -->
+        <section class="container section-padding" style="padding-top: 20px;" aria-label="Core Capabilities">
+            <div class="lazy-fade" style="margin-bottom: 48px;">
+                <span class="label-caps" style="color: var(--text-muted); margin-bottom: 12px; display: block;">CAPABILITIES</span>
+                <h2 class="display-md" style="font-size: 2.5rem;">Core Skills & Performance</h2>
+            </div>
+            
+            <div class="skills-section lazy-fade delay-200">
+                <div class="skill-card">
+                    <h3 class="skill-title">Editorial Posing</h3>
+                    <p class="skill-desc">
+                        Strong editorial posing, refined facial expressions, confident camera awareness, and elegant garment presentation tailored for premium fashion campaigns, couture editorials, and luxury visual storytelling.
+                    </p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3 class="skill-title">Flexibility &<br>Body Control</h3>
+                    <p class="skill-desc">
+                        Exceptional flexibility, balance, posture, and precise body control, creating graceful silhouettes and fluid physical movements designed for editorial campaigns and creative fashion productions.
+                    </p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3 class="skill-title">Dance &<br>Performance</h3>
+                    <p class="skill-desc">
+                        Skilled performer exhibiting expressive choreography, strong rhythm, stage presence, and fluid movement adaptable across classical, contemporary, and commercial dance styles for creative productions.
+                    </p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3 class="skill-title">Expressive Movement</h3>
+                    <p class="skill-desc">
+                        Natural body language, cinematic movement, graceful transitions, and emotional storytelling that bring high-end fashion campaigns, commercials, and digital motion editorials to life.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer lazy-fade">
+        <div class="footer-container">
+            <div class="footer-grid-top">
+                <div class="footer-left-center-group">
+                    <!-- Left Column -->
+                    <div class="footer-logo-col">
+                        <a href="index.html" class="footer-logo" aria-label="AA Home">
+                            <img src="assets/images/logo.png" alt="AA Logo">
+                        </a>
+                        <p class="footer-brand-name-small">AISHWARYA ACHARYA</p>
+                    </div>
+
+                    <!-- Center Column -->
+                    <div class="footer-links-col footer-center-col">
+                        <h3 class="footer-section-heading">NAVIGATION</h3>
+                        <ul class="footer-horizontal-list">
+                            <li><a href="index.html" class="footer-nav-link">HOME</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="portfolio.html" class="footer-nav-link">PORTFOLIO</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="flexibility.html" class="footer-nav-link">FLEXIBILITY</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="about.html" class="footer-nav-link">ABOUT</a></li>
+                            <li class="nav-divider"></li>
+                            <li><a href="contact.html" class="footer-nav-link">CONTACT</a></li>
+                        </ul>
+                        <p class="footer-center-branding">Editorial Model &bull; Flexibility &bull; Body Control &bull; Expressive Movement</p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="footer-links-col footer-right-col">
+                    <h3 class="footer-section-heading">CONNECT</h3>
+                    <div class="footer-connect-stack">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aishwaryaacharya.in@gmail.com&su=Booking%20%26%20Representation%20Inquiry" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="email">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>aishwaryaacharya.in@gmail.com</span>
+                        </a>
+                        <a href="https://www.instagram.com/aishwaryaa_acharya/" target="_blank" rel="noopener noreferrer" class="footer-connect-link" data-profile="instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="footer-connect-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-grid-bottom">
+                <p class="footer-copy-text">&copy; 2026 Aishwarya Acharya. All Rights Reserved.</p>
+                <p class="footer-credit-text">Designed & Developed by Vishal Prabhu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js?v=2.0"></script>
+</body>
+</html>
