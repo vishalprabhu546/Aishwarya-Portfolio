@@ -54,6 +54,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5d. Initialize Mobile Flexibility Hero Carousel
     initMobileFlexibilityCarousel();
 
+    // 5e. Initialize Autoplay Hero Video
+    initHeroVideo();
+
     // 6. Handle Preloader Fading
     initPreloader();
 
@@ -270,6 +273,32 @@ function initPreloader() {
         fadeOutPreloader();
     } else {
         window.addEventListener("load", fadeOutPreloader);
+    }
+}
+
+/**
+ * Ensures hero background video autoplays smoothly across all mobile & desktop browsers
+ */
+function initHeroVideo() {
+    const heroVideo = document.querySelector(".hero-bg video");
+    if (!heroVideo) return;
+
+    // Ensure muted is explicitly set in DOM for strict browser autoplay policies
+    heroVideo.muted = true;
+    const playPromise = heroVideo.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            // If autoplay is delayed by browser policy, resume on first user interaction
+            const resumeOnInteraction = () => {
+                heroVideo.play().catch(() => {});
+                window.removeEventListener("touchstart", resumeOnInteraction);
+                window.removeEventListener("click", resumeOnInteraction);
+                window.removeEventListener("scroll", resumeOnInteraction);
+            };
+            window.addEventListener("touchstart", resumeOnInteraction, { passive: true });
+            window.addEventListener("click", resumeOnInteraction);
+            window.addEventListener("scroll", resumeOnInteraction, { passive: true });
+        });
     }
 }
 

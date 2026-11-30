@@ -58,17 +58,11 @@
     <!-- 3. Full-Screen Hero Section -->
     <header class="hero">
         <div class="hero-bg">
-            <!-- Responsive picture wrapper to support responsive crops & art direction -->
-            <picture>
-                <source media="(min-width: 1201px)" srcset="assets/images/aish_01_hero.jpg">
-                <source media="(min-width: 768px) and (max-width: 1200px)" srcset="assets/images/aish_01_hero.jpg">
-                <source media="(max-width: 767px)" srcset="assets/images/aish_01_hero.jpg">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/images/hero_video_poster.jpg" class="lazy-fade is-visible">
+                <source src="assets/videos/hero-cinematic-1080p.mp4" type="video/mp4" media="(min-width: 768px)">
+                <source src="assets/videos/hero-cinematic-720p.mp4" type="video/mp4">
                 <img src="assets/images/aish_01_hero.jpg" alt="Aishwarya Acharya Portrait Cover" class="lazy-fade is-visible" loading="eager">
-            </picture>
-            
-            <!-- Future video implementation placeholder:
-            <video autoplay muted loop playsinline class="lazy-fade is-visible" src="assets/videos/hero-cinematic.mp4"></video>
-            -->
+            </video>
         </div>
         
         <div class="hero-overlay"></div>
