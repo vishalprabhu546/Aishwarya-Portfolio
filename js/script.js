@@ -257,7 +257,7 @@ function initScrollAnimations() {
 }
 
 /**
- * Fades out loading screen preloader once page contents are loaded
+ * Fades out loading screen preloader quickly without blocking on heavy media
  */
 function initPreloader() {
     const preloader = document.getElementById("preloader");
@@ -266,13 +266,13 @@ function initPreloader() {
     const fadeOutPreloader = () => {
         setTimeout(() => {
             preloader.classList.add("fade-out");
-        }, 600); // 600ms grace period for smooth visual fade
+        }, 150); // Brief grace period for smooth monogram reveal
     };
 
-    if (document.readyState === "complete") {
+    if (document.readyState === "interactive" || document.readyState === "complete") {
         fadeOutPreloader();
     } else {
-        window.addEventListener("load", fadeOutPreloader);
+        document.addEventListener("DOMContentLoaded", fadeOutPreloader, { once: true });
     }
 }
 

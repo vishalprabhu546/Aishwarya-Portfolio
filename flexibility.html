@@ -11,6 +11,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
     <link rel="shortcut icon" href="assets/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <!-- Fonts (non-blocking preconnect + stylesheet) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <style>
         body {
@@ -80,44 +84,58 @@
             <div class="mobile-hero-carousel">
                 <div class="carousel-slide active">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_1.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_1.jpg">
-                        <img src="assets/images/flex_carousel_1.jpg" alt="Aishwarya Acharya — Flexibility in Motion 1">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_1.webp">
+                        <img src="assets/images/flex_carousel_1.jpg" alt="Aishwarya Acharya — Flexibility in Motion 1" fetchpriority="high">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_2.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_2.jpg">
-                        <img src="assets/images/flex_carousel_2.jpg" alt="Aishwarya Acharya — Flexibility in Motion 2">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_2.webp">
+                        <img src="assets/images/flex_carousel_2.jpg" alt="Aishwarya Acharya — Flexibility in Motion 2" decoding="async">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_3.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_3.jpg">
-                        <img src="assets/images/flex_carousel_3.jpg" alt="Aishwarya Acharya — Flexibility in Motion 3">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_3.webp">
+                        <img src="assets/images/flex_carousel_3.jpg" alt="Aishwarya Acharya — Flexibility in Motion 3" decoding="async">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_4.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_4.jpg">
-                        <img src="assets/images/flex_carousel_4.jpg" alt="Aishwarya Acharya — Flexibility in Motion 4">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_4.webp">
+                        <img src="assets/images/flex_carousel_4.jpg" alt="Aishwarya Acharya — Flexibility in Motion 4" decoding="async">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_5.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_5.jpg">
-                        <img src="assets/images/flex_carousel_5.jpg" alt="Aishwarya Acharya — Flexibility in Motion 5">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_5.webp">
+                        <img src="assets/images/flex_carousel_5.jpg" alt="Aishwarya Acharya — Flexibility in Motion 5" decoding="async">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_6.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_6.jpg">
-                        <img src="assets/images/flex_carousel_6.jpg" alt="Aishwarya Acharya — Flexibility in Motion 6">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_6.webp">
+                        <img src="assets/images/flex_carousel_6.jpg" alt="Aishwarya Acharya — Flexibility in Motion 6" decoding="async">
                     </picture>
                 </div>
                 <div class="carousel-slide">
                     <picture>
+                        <source media="(max-width: 768px)" type="image/webp" srcset="assets/images/flex_carousel_mobile_7.webp">
                         <source media="(max-width: 768px)" srcset="assets/images/flex_carousel_mobile_7.jpg">
-                        <img src="assets/images/flex_carousel_7.jpg" alt="Aishwarya Acharya — Flexibility in Motion 7">
+                        <source type="image/webp" srcset="assets/images/flex_carousel_7.webp">
+                        <img src="assets/images/flex_carousel_7.jpg" alt="Aishwarya Acharya — Flexibility in Motion 7" decoding="async">
                     </picture>
                 </div>
             </div>
@@ -143,62 +161,62 @@
             <div class="mvmt-mobile-gallery-grid">
                 <div class="editorial-card lazy-fade aspect-3-4" data-category="flexibility">
                     <div class="img-container aspect-3-4">
-                        <img src="assets/images/1.png" alt="Flexibility &amp; Control — Fig. 01" loading="lazy">
+                        <img src="assets/images/1.webp" alt="Flexibility &amp; Control — Fig. 01" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Flexibility &amp; Control</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-100 aspect-3-4" data-category="flexibility">
                     <div class="img-container aspect-3-4">
-                        <img src="assets/images/flex_ref_1.png" alt="Fluid Silhouette" loading="lazy">
+                        <img src="assets/images/flex_ref_1.webp" alt="Fluid Silhouette" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Fluid Silhouette</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-200 aspect-square" data-category="flexibility">
                     <div class="img-container aspect-square">
-                        <img src="assets/images/3.png" alt="Precision of Form" loading="lazy">
+                        <img src="assets/images/3.webp" alt="Precision of Form" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Precision of Form</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-100 aspect-square" data-category="flexibility">
                     <div class="img-container aspect-square">
-                        <img src="assets/images/flex_ref_2.png" alt="Expressive Extension" loading="lazy">
+                        <img src="assets/images/flex_ref_2.webp" alt="Expressive Extension" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Expressive Extension</span>
                 </div>
                 <div class="editorial-card lazy-fade aspect-3-4" data-category="flexibility">
                     <div class="img-container aspect-3-4">
-                        <img src="assets/images/2.png" alt="Expressive Movement — Fig. 02" loading="lazy">
+                        <img src="assets/images/2.webp" alt="Expressive Movement — Fig. 02" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Expressive Movement</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-100 aspect-3-4" data-category="flexibility">
                     <div class="img-container aspect-3-4">
-                        <img src="assets/images/flex_ref_3.png" alt="Dynamic Arch" loading="lazy">
+                        <img src="assets/images/flex_ref_3.webp" alt="Dynamic Arch" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Dynamic Arch</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-200 aspect-square" data-category="flexibility">
                     <div class="img-container aspect-square">
-                        <img src="assets/images/5.png" alt="Contour &amp; Balance" loading="lazy">
+                        <img src="assets/images/5.webp" alt="Contour &amp; Balance" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Contour &amp; Balance</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-100 aspect-square" data-category="flexibility">
                     <div class="img-container aspect-square">
-                        <img src="assets/images/6.png" alt="Silhouette &amp; Line" loading="lazy">
+                        <img src="assets/images/6.webp" alt="Silhouette &amp; Line" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Silhouette &amp; Line</span>
                 </div>
                 <!-- 2 Adjacent 16:9 Images in a Row -->
                 <div class="editorial-card lazy-fade delay-200 aspect-16-9" data-category="flexibility">
                     <div class="img-container aspect-16-9">
-                        <img src="assets/images/4.png" alt="Symmetrical Extension" loading="lazy">
+                        <img src="assets/images/4.webp" alt="Symmetrical Extension" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Symmetrical Extension</span>
                 </div>
                 <div class="editorial-card lazy-fade delay-200 aspect-16-9" data-category="flexibility">
                     <div class="img-container aspect-16-9">
-                        <img src="assets/images/7.png" alt="Kinetic Flow" loading="lazy">
+                        <img src="assets/images/7.webp" alt="Kinetic Flow" loading="lazy">
                     </div>
                     <span class="mvmt-img-caption">Kinetic Flow</span>
                 </div>
@@ -211,13 +229,13 @@
                 <div class="mvmt-row-2col">
                     <div class="editorial-card lazy-fade" data-category="flexibility">
                         <div class="img-container aspect-3-4">
-                            <img src="assets/images/1.png" alt="Flexibility &amp; Control — Fig. 01" loading="lazy">
+                            <img src="assets/images/1.webp" alt="Flexibility &amp; Control — Fig. 01" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 01 &mdash; Flexibility &amp; Control</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-200" data-category="flexibility">
                         <div class="img-container aspect-square">
-                            <img src="assets/images/flex_ref_1.png" alt="Fluid Silhouette — Fig. 02" loading="lazy">
+                            <img src="assets/images/flex_ref_1.webp" alt="Fluid Silhouette — Fig. 02" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 02 &mdash; Fluid Silhouette</span>
                     </div>
@@ -228,19 +246,19 @@
                 <div class="mvmt-row-3col">
                     <div class="editorial-card lazy-fade" data-category="flexibility">
                         <div class="img-container aspect-3-4">
-                            <img src="assets/images/3.png" alt="Precision of Form — Fig. 03" loading="lazy">
+                            <img src="assets/images/3.webp" alt="Precision of Form — Fig. 03" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 03 &mdash; Precision of Form</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-100" data-category="flexibility">
                         <div class="img-container aspect-square">
-                            <img src="assets/images/flex_ref_2.png" alt="Expressive Extension — Fig. 04" loading="lazy">
+                            <img src="assets/images/flex_ref_2.webp" alt="Expressive Extension — Fig. 04" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 04 &mdash; Expressive Extension</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-200" data-category="flexibility">
                         <div class="img-container aspect-3-4">
-                            <img src="assets/images/2.png" alt="Expressive Movement — Fig. 05" loading="lazy">
+                            <img src="assets/images/2.webp" alt="Expressive Movement — Fig. 05" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 05 &mdash; Expressive Movement</span>
                     </div>
@@ -262,13 +280,13 @@
                 <div class="mvmt-row-2col">
                     <div class="editorial-card lazy-fade" data-category="flexibility">
                         <div class="img-container aspect-16-9">
-                            <img src="assets/images/4.png" alt="Symmetrical Extension — Fig. 06" loading="lazy">
+                            <img src="assets/images/4.webp" alt="Symmetrical Extension — Fig. 06" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 06 &mdash; Symmetrical Extension</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-200" data-category="flexibility">
                         <div class="img-container aspect-16-9">
-                            <img src="assets/images/7.png" alt="Kinetic Flow — Fig. 07" loading="lazy">
+                            <img src="assets/images/7.webp" alt="Kinetic Flow — Fig. 07" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 07 &mdash; Kinetic Flow</span>
                     </div>
@@ -286,19 +304,19 @@
                 <div class="mvmt-row-3col">
                     <div class="editorial-card lazy-fade" data-category="flexibility">
                         <div class="img-container aspect-square">
-                            <img src="assets/images/5.png" alt="Contour &amp; Balance — Fig. 08" loading="lazy">
+                            <img src="assets/images/5.webp" alt="Contour &amp; Balance — Fig. 08" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 08 &mdash; Contour &amp; Balance</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-100" data-category="flexibility">
                         <div class="img-container aspect-3-4">
-                            <img src="assets/images/flex_ref_3.png" alt="Dynamic Arch — Fig. 09" loading="lazy">
+                            <img src="assets/images/flex_ref_3.webp" alt="Dynamic Arch — Fig. 09" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 09 &mdash; Dynamic Arch</span>
                     </div>
                     <div class="editorial-card lazy-fade delay-200" data-category="flexibility">
                         <div class="img-container aspect-square">
-                            <img src="assets/images/6.png" alt="Silhouette &amp; Line — Fig. 10" loading="lazy">
+                            <img src="assets/images/6.webp" alt="Silhouette &amp; Line — Fig. 10" loading="lazy">
                         </div>
                         <span class="mvmt-img-caption">Fig. 10 &mdash; Silhouette &amp; Line</span>
                     </div>
