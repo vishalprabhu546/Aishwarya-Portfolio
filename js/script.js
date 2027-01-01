@@ -50,6 +50,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5c. Initialize Portfolio Fullscreen Lightbox Modal
     initPortfolioLightbox();
 
+    // 5c-2. Initialize 3D Infinite Elliptical Portfolio Carousel (Laptop & Tablet ONLY)
+    initPortfolio3DCarousel();
+
+    // 5c-3. Initialize Mobile-Only Editorial Portfolio Carousel (Mobile <=768px ONLY)
+    initMobilePortfolioHeroCarousel();
+
 
     // 5d. Initialize Mobile Flexibility Hero Carousel
     initMobileFlexibilityCarousel();
@@ -1047,5 +1053,452 @@ function initMobileFlexibilityCarousel() {
             startCarousel();
         }
     });
+}
+
+/**
+ * 3D Infinite Elliptical Carousel for Portfolio page (Laptop & Tablet ONLY: >=769px).
+ * Does ZERO DOM image loading or animation on mobile (<=768px).
+ */
+function initPortfolio3DCarousel() {
+    const section = document.querySelector(".portfolio-3d-hero-section");
+    if (!section) return;
+
+    const stage = section.querySelector(".p3d-stage-wrap");
+    const viewport = section.querySelector(".p3d-viewport");
+    const cards = Array.from(section.querySelectorAll(".p3d-card"));
+    const prevBtn = section.querySelector(".p3d-arrow-prev");
+    const nextBtn = section.querySelector(".p3d-arrow-next");
+    const dotsContainer = section.querySelector(".p3d-dots");
+    const total = cards.length;
+    if (total === 0 || !stage || !viewport) return;
+
+    const desktopQuery = window.matchMedia("(min-width: 769px)");
+    const tabletQuery = window.matchMedia("(min-width: 769px) and (max-width: 1024px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let hydrated = false;
+    let rafId = null;
+    let lastTime = 0;
+    let progress = 0; // Continuously increasing float => right -> center -> left
+    let targetProgress = null; // Non-null while easing to arrow/dot/card click
+    let isDragging = false;
+    let activePointerId = null;
+    let dragStartX = 0;
+    let dragStartProgress = 0;
+    let didDrag = false;
+    let activeDotIndex = 0;
+
+    // Continuous drift speed (cards per second) — smooth, editorial pace
+    const AUTO_SPEED = 0.24;
+
+    // Build pagination dots
+    const dots = [];
+    if (dotsContainer) {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "p3d-dot" + (i === 0 ? " is-active" : "");
+            dot.setAttribute("aria-label", `View portrait ${i + 1}`);
+            dot.addEventListener("click", () => {
+                goToIndex(i);
+            });
+            dotsContainer.appendChild(dot);
+            dots.push(dot);
+        }
+    }
+
+    // Hydrate image src ONLY on tablet/laptop so mobile downloads 0 extra bytes
+    const hydrateImages = () => {
+        if (hydrated) return;
+        hydrated = true;
+        cards.forEach((card, idx) => {
+            const img = card.querySelector("img[data-src]");
+            if (img) {
+                if (idx <= 2 || idx >= total - 2) {
+                    img.setAttribute("fetchpriority", "high");
+                }
+                img.src = img.getAttribute("data-src");
+                img.removeAttribute("data-src");
+            }
+            const refl = card.querySelector(".p3d-card-reflection[data-bg]");
+            if (refl) {
+                refl.style.backgroundImage = `url("${refl.getAttribute("data-bg")}")`;
+                refl.removeAttribute("data-bg");
+            }
+        });
+    };
+
+    const wrapOffset = (index, pos) => {
+        let diff = (index - pos) % total;
+        diff = (diff + total + total / 2) % total - total / 2;
+        return diff;
+    };
+
+    const goToIndex = (index) => {
+        const diff = wrapOffset(index, progress);
+        targetProgress = progress + diff;
+    };
+
+    const stepBy = (delta) => {
+        const base = targetProgress !== null ? Math.round(targetProgress) : Math.round(progress);
+        targetProgress = base + delta;
+    };
+
+    const getLayoutConfig = () => {
+        const cardW = cards[0].offsetWidth || 180;
+        if (tabletQuery.matches) {
+            // Tablet: ~3 cards visible simultaneously with airy spacing
+            return {
+                stepX: cardW * 1.26,
+                radiusZ: 155,
+                arcLift: 28,
+                tiltStep: 20,
+                maxTilt: 38,
+                fadeStart: 1.12,
+                fadeEnd: 1.55,
+                scaleStep: 0.16
+            };
+        }
+        // Laptop / Desktop: ~5 cards visible simultaneously scaled proportionally to card size
+        return {
+            stepX: cardW * 1.21,
+            radiusZ: 175,
+            arcLift: 38,
+            tiltStep: 14,
+            maxTilt: 36,
+            fadeStart: 2.15,
+            fadeEnd: 2.85,
+            scaleStep: 0.135
+        };
+    };
+
+    const render = () => {
+        const cfg = getLayoutConfig();
+        const thetaStep = (Math.PI * 2) / total;
+        let closestIdx = 0;
+        let closestAbs = Infinity;
+
+        cards.forEach((card, idx) => {
+            const offset = wrapOffset(idx, progress);
+            const absOff = Math.abs(offset);
+
+            if (absOff < closestAbs) {
+                closestAbs = absOff;
+                closestIdx = idx;
+            }
+
+            if (absOff >= cfg.fadeEnd) {
+                card.style.opacity = "0";
+                card.style.visibility = "hidden";
+                card.classList.remove("is-center");
+                return;
+            }
+
+            const theta = offset * thetaStep;
+            // Curved elliptical trajectory with gentle outward compression
+            const x = offset * cfg.stepX * (1 - 0.045 * Math.min(absOff, 2.5));
+            const z = (Math.cos(theta) - 1) * cfg.radiusZ;
+            // Gentle concave vertical bowl matching reference arc
+            const y = -(1 - Math.cos(theta)) * cfg.arcLift;
+            // Inward-facing 3D rotation (left faces slightly right, right faces slightly left)
+            const rotY = Math.max(-cfg.maxTilt, Math.min(cfg.maxTilt, -offset * cfg.tiltStep));
+            // Smooth depth-based scale
+            const scale = Math.max(0.52, 1 - absOff * cfg.scaleStep);
+            // Smooth opacity falloff near outer edges
+            let opacity = 1;
+            if (absOff > cfg.fadeStart) {
+                opacity = Math.max(0, 1 - (absOff - cfg.fadeStart) / (cfg.fadeEnd - cfg.fadeStart));
+                opacity = opacity * opacity * (3 - 2 * opacity); // smoothstep
+            }
+
+            const zIndex = Math.round(100 - absOff * 16);
+
+            card.style.visibility = "visible";
+            card.style.opacity = opacity.toFixed(3);
+            card.style.zIndex = String(zIndex);
+            card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            card.classList.toggle("is-center", absOff < 0.35);
+        });
+
+        if (closestIdx !== activeDotIndex && dots.length === total) {
+            dots[activeDotIndex].classList.remove("is-active");
+            dots[closestIdx].classList.add("is-active");
+            activeDotIndex = closestIdx;
+        }
+    };
+
+    const tick = (now) => {
+        if (!desktopQuery.matches) {
+            rafId = null;
+            return;
+        }
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+        lastTime = now;
+
+        if (!isDragging) {
+            if (targetProgress !== null) {
+                const diff = targetProgress - progress;
+                const factor = 1 - Math.exp(-7.5 * dt);
+                progress += diff * factor;
+                if (Math.abs(diff) < 0.002) {
+                    progress = targetProgress;
+                    targetProgress = null;
+                }
+            } else if (!reducedMotionQuery.matches && !document.hidden) {
+                progress += AUTO_SPEED * dt;
+            }
+        }
+
+        render();
+        rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+        if (!desktopQuery.matches) return;
+        hydrateImages();
+        render();
+        if (!rafId) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(tick);
+        }
+    };
+
+    const stopLoop = () => {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    };
+
+    // Arrow controls
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => stepBy(-1));
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => stepBy(1));
+    }
+
+    // Click any side card to smoothly center it (ignored if user was dragging)
+    cards.forEach((card, idx) => {
+        card.addEventListener("click", () => {
+            if (didDrag) return;
+            goToIndex(idx);
+        });
+    });
+
+    // Click-and-hold / touch drag ONLY pauses auto-rotation while actively held
+    const endDrag = (e) => {
+        if (!isDragging) return;
+        if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) {
+            return;
+        }
+        isDragging = false;
+        activePointerId = null;
+        lastTime = 0; // Reset frame delta so rotation resumes seamlessly with zero jump
+    };
+
+    viewport.addEventListener("pointerdown", (e) => {
+        if (!desktopQuery.matches) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.pointerType === "mouse") e.preventDefault(); // Prevent accidental text/image selection
+        isDragging = true;
+        activePointerId = e.pointerId;
+        didDrag = false;
+        dragStartX = e.clientX;
+        dragStartProgress = progress;
+        targetProgress = null;
+    });
+    window.addEventListener("pointermove", (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) didDrag = true;
+        const sensitivity = tabletQuery.matches ? 220 : 280;
+        progress = dragStartProgress - dx / sensitivity;
+    });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", () => endDrag());
+
+    // Start / stop cleanly across breakpoints
+    const handleBreakpoint = () => {
+        if (desktopQuery.matches) {
+            startLoop();
+        } else {
+            stopLoop();
+        }
+    };
+
+    desktopQuery.addEventListener("change", handleBreakpoint);
+    tabletQuery.addEventListener("change", () => {
+        if (desktopQuery.matches) render();
+    });
+    document.addEventListener("visibilitychange", () => {
+        lastTime = 0;
+    });
+
+    handleBreakpoint();
+}
+
+/**
+ * Mobile-Only Portfolio Hero & 3-Card Infinite Carousel (<=768px ONLY).
+ * Does ZERO image loading or animation on tablet & desktop (>=769px).
+ */
+function initMobilePortfolioHeroCarousel() {
+    const section = document.querySelector(".portfolio-mobile-hero-section");
+    if (!section) return;
+
+    const viewport = section.querySelector(".pmob-carousel-viewport");
+    const track = section.querySelector(".pmob-carousel-track");
+    const prevBtn = section.querySelector(".pmob-arrow-prev");
+    const nextBtn = section.querySelector(".pmob-arrow-next");
+    if (!viewport || !track) return;
+
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+    const originalSlides = Array.from(track.querySelectorAll(".pmob-slide"));
+    const total = originalSlides.length;
+    if (total === 0) return;
+
+    let hydrated = false;
+    let currentIndex = 0; // Index within original slides (0..total-1)
+    let cloned = false;
+    let autoTimer = null;
+    let isDragging = false;
+    let startX = 0;
+    let startOffsetPx = 0;
+    let currentOffsetPx = 0;
+
+    const hydrateImages = () => {
+        if (hydrated) return;
+        hydrated = true;
+        section.querySelectorAll("img[data-src]").forEach((img, idx) => {
+            if (idx <= 3) img.setAttribute("fetchpriority", "high");
+            img.src = img.getAttribute("data-src");
+            img.removeAttribute("data-src");
+        });
+    };
+
+    const ensureClones = () => {
+        if (cloned) return;
+        cloned = true;
+        // Clone first 3 slides to end for seamless infinite forward loop
+        for (let i = 0; i < Math.min(3, total); i++) {
+            const c = originalSlides[i].cloneNode(true);
+            c.setAttribute("aria-hidden", "true");
+            track.appendChild(c);
+        }
+    };
+
+    const getStepPx = () => {
+        const slide = track.querySelector(".pmob-slide");
+        if (!slide) return 0;
+        const style = window.getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap || "7") || 7;
+        return slide.getBoundingClientRect().width + gap;
+    };
+
+    const applyTransform = (px, animate = true) => {
+        currentOffsetPx = px;
+        track.style.transition = animate ? "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+        track.style.transform = `translate3d(${-px}px, 0, 0)`;
+    };
+
+    const goTo = (nextIdx, animate = true) => {
+        const step = getStepPx();
+        if (!step) return;
+        if (nextIdx < 0) {
+            // Instant jump to end clone position, then slide smoothly backward
+            applyTransform(total * step, false);
+            currentIndex = total - 1;
+            void track.offsetWidth;
+            applyTransform(currentIndex * step, true);
+            return;
+        }
+        currentIndex = nextIdx;
+        applyTransform(currentIndex * step, animate);
+        if (currentIndex >= total) {
+            // Reset seamlessly to 0 after transition completes
+            setTimeout(() => {
+                if (currentIndex >= total) {
+                    currentIndex = currentIndex % total;
+                    applyTransform(currentIndex * step, false);
+                }
+            }, 560);
+        }
+    };
+
+    const startAuto = () => {
+        if (!mobileQuery.matches || autoTimer) return;
+        autoTimer = setInterval(() => {
+            if (!isDragging && !document.hidden) {
+                goTo(currentIndex + 1, true);
+            }
+        }, 3200);
+    };
+
+    const stopAuto = () => {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    };
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            goTo(currentIndex - 1, true);
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            goTo(currentIndex + 1, true);
+        });
+    }
+
+    // Touch / pointer swipe support
+    const onDown = (e) => {
+        if (!mobileQuery.matches) return;
+        isDragging = true;
+        startX = e.clientX;
+        startOffsetPx = currentOffsetPx;
+        track.style.transition = "none";
+    };
+    const onMove = (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        applyTransform(Math.max(0, startOffsetPx - dx), false);
+    };
+    const onUp = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const dx = (e.clientX !== undefined ? e.clientX : startX) - startX;
+        const step = getStepPx();
+        if (Math.abs(dx) > step * 0.25) {
+            goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1, true);
+        } else {
+            goTo(currentIndex, true);
+        }
+    };
+
+    viewport.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+
+    const handleBreakpoint = () => {
+        if (mobileQuery.matches) {
+            hydrateImages();
+            ensureClones();
+            applyTransform(currentIndex * getStepPx(), false);
+            startAuto();
+        } else {
+            stopAuto();
+        }
+    };
+
+    mobileQuery.addEventListener("change", handleBreakpoint);
+    window.addEventListener("resize", () => {
+        if (mobileQuery.matches) applyTransform(currentIndex * getStepPx(), false);
+    });
+    handleBreakpoint();
 }
 

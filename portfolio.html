@@ -61,6 +61,213 @@
     </div>
 
     <main style="padding-top: 100px;">
+        <!-- Mobile-Only Editorial Portfolio Hero & 3-Card Carousel (<=768px ONLY; hidden on Tablet & Desktop) -->
+        <div class="portfolio-mobile-hero-section" aria-label="Mobile Portfolio Showcase">
+            <div class="pmob-hero-canvas">
+                <!-- Soft flowing silk wave SVG background -->
+                <svg class="pmob-silk-svg" viewBox="0 0 390 430" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pmobSilkGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ded4c2" stop-opacity="0.58"/>
+                            <stop offset="48%" stop-color="#c9bba2" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#f2ece2" stop-opacity="0.20"/>
+                        </linearGradient>
+                        <linearGradient id="pmobSilkGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#e8dfd0" stop-opacity="0.72"/>
+                            <stop offset="55%" stop-color="#dfd3bf" stop-opacity="0.34"/>
+                            <stop offset="100%" stop-color="#fbf8f3" stop-opacity="0.10"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M -20 330 C 70 285, 130 355, 225 318 C 305 288, 355 322, 420 298 L 420 430 L -20 430 Z" fill="url(#pmobSilkGrad1)"/>
+                    <path d="M -20 358 C 60 322, 148 378, 250 342 C 325 316, 368 352, 420 332 L 420 430 L -20 430 Z" fill="url(#pmobSilkGrad2)"/>
+                    <path d="M -20 342 C 66 298, 136 364, 232 328 C 310 298, 360 334, 420 310" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+                </svg>
+
+                <!-- Left: Editorial Typography Composition -->
+                <div class="pmob-hero-copy">
+                    <div class="pmob-eyebrow">
+                        <span>PORTFOLIO</span>
+                        <span class="pmob-eyebrow-line" aria-hidden="true"></span>
+                    </div>
+                    <blockquote class="pmob-quote">
+                        Fashions fade,<br>
+                        <em class="pmob-quote-accent">style</em> is eternal.
+                    </blockquote>
+                    <p class="pmob-quote-author">YVES SAINT LAURENT</p>
+                    <div class="pmob-hero-ornament" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z"></path>
+                        </svg>
+                        <span class="pmob-ornament-line"></span>
+                    </div>
+                </div>
+
+                <!-- Right: Arched Portrait Frame -->
+                <div class="pmob-arch-wrap">
+                    <div class="pmob-arch-frame">
+                        <img data-src="assets/images/aish_26_port.jpg" alt="Aishwarya Acharya Editorial Portrait" decoding="async" draggable="false">
+                        <div class="pmob-arch-fade" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="pmob-divider" aria-label="Take a look at my portfolio">
+                <span class="pmob-divider-line" aria-hidden="true"></span>
+                <span class="pmob-divider-text">TAKE A LOOK</span>
+                <svg class="pmob-divider-star" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z"></path>
+                </svg>
+                <span class="pmob-divider-text">AT MY PORTFOLIO</span>
+                <span class="pmob-divider-line" aria-hidden="true"></span>
+            </div>
+
+            <!-- 3-Card Mobile Portrait Carousel -->
+            <div class="pmob-carousel-wrap" role="region" aria-roledescription="carousel" aria-label="Featured Mobile Portraits">
+                <div class="pmob-carousel-viewport">
+                    <div class="pmob-carousel-track">
+                        <div class="pmob-slide"><img data-src="assets/images/aish_44_port.jpg" alt="Portrait 1" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_41_port.jpg" alt="Portrait 2" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_18_port.jpg" alt="Portrait 3" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_45_port.jpg" alt="Portrait 4" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_16_port.jpg" alt="Portrait 5" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_49_port.jpg" alt="Portrait 6" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_05_port.jpg" alt="Portrait 7" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_33_port.jpg" alt="Portrait 8" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_22_port.jpg" alt="Portrait 9" decoding="async" draggable="false"></div>
+                        <div class="pmob-slide"><img data-src="assets/images/aish_48_port.jpg" alt="Portrait 10" decoding="async" draggable="false"></div>
+                    </div>
+                </div>
+
+                <button type="button" class="pmob-arrow pmob-arrow-prev" aria-label="Previous portraits">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="pmob-arrow pmob-arrow-next" aria-label="Next portraits">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Delicate Bottom Star Divider -->
+            <div class="pmob-bottom-divider" aria-hidden="true">
+                <span class="pmob-bottom-line"></span>
+                <svg class="pmob-bottom-star" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z"></path>
+                </svg>
+                <span class="pmob-bottom-line"></span>
+            </div>
+        </div>
+
+        <!-- 3D Infinite Elliptical Portfolio Carousel (Laptop & Tablet ONLY; hidden on Mobile <=768px) -->
+        <div class="portfolio-3d-hero-section" aria-label="Featured Portfolio Carousel">
+            <div class="p3d-stage-wrap">
+                <!-- Oversized Serif Background Typography -->
+                <div class="p3d-bg-word" aria-hidden="true">PORTFOLIO</div>
+
+                <!-- Delicate Curved Elliptical Guide Line & Decorative Four-Point Stars -->
+                <svg class="p3d-orbit-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="p3d-orbit-path" d="M 40 205 Q 720 430 1400 205" fill="none" />
+                    <path class="p3d-orbit-star p3d-orbit-star-left" d="M 96 150 Q 98.5 161.5 110 164 Q 98.5 166.5 96 178 Q 93.5 166.5 82 164 Q 93.5 161.5 96 150 Z" />
+                    <path class="p3d-orbit-star p3d-orbit-star-right" d="M 1270 282 Q 1272 291.5 1281.5 293.5 Q 1272 295.5 1270 305 Q 1268 295.5 1258.5 293.5 Q 1268 291.5 1270 282 Z" />
+                </svg>
+
+                <!-- 3D Elliptical Card Track (10 portrait photographs) -->
+                <div class="p3d-viewport" role="region" aria-roledescription="carousel" aria-label="Selected Portrait Showcase">
+                    <div class="p3d-track">
+                        <div class="p3d-card" data-p3d-index="0">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_18_port.jpg" alt="Aishwarya Acharya Editorial Portrait 01" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_18_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="1">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_41_port.jpg" alt="Aishwarya Acharya Editorial Portrait 02" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_41_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="2">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_16_port.jpg" alt="Aishwarya Acharya Editorial Portrait 03" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_16_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="3">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_44_port.jpg" alt="Aishwarya Acharya Editorial Portrait 04" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_44_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="4">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_26_port.jpg" alt="Aishwarya Acharya Editorial Portrait 05" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_26_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="5">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_45_port.jpg" alt="Aishwarya Acharya Editorial Portrait 06" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_45_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="6">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_05_port.jpg" alt="Aishwarya Acharya Editorial Portrait 07" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_05_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="7">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_49_port.jpg" alt="Aishwarya Acharya Editorial Portrait 08" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_49_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="8">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_33_port.jpg" alt="Aishwarya Acharya Editorial Portrait 09" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_33_port.jpg" aria-hidden="true"></div>
+                        </div>
+                        <div class="p3d-card" data-p3d-index="9">
+                            <div class="p3d-card-frame">
+                                <img data-src="assets/images/aish_22_port.jpg" alt="Aishwarya Acharya Editorial Portrait 10" decoding="async" draggable="false">
+                            </div>
+                            <div class="p3d-card-reflection" data-bg="assets/images/aish_22_port.jpg" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous / Next Controls -->
+                <button type="button" class="p3d-arrow p3d-arrow-prev" aria-label="Previous portrait">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="p3d-arrow p3d-arrow-next" aria-label="Next portrait">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Subtle Pagination Indicators -->
+            <div class="p3d-dots" aria-label="Carousel slide indicators"></div>
+
+            <!-- Decorative Horizontal Divider -->
+            <div class="p3d-divider" aria-label="Take a look at my portfolio">
+                <span class="p3d-divider-line" aria-hidden="true"></span>
+                <span class="p3d-divider-text">TAKE A LOOK</span>
+                <svg class="p3d-divider-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z"></path>
+                </svg>
+                <span class="p3d-divider-text">AT MY PORTFOLIO</span>
+                <span class="p3d-divider-line" aria-hidden="true"></span>
+            </div>
+        </div>
+
         <section class="container section-padding" style="padding-top: 40px;" aria-label="Aishwarya Acharya Portfolio Gallery">
             <!-- Section Header -->
             <header class="lazy-fade" style="margin-bottom: 32px;">

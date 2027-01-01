@@ -3878,3 +3878,663 @@ body.lightbox-open {
         right: 12px;
     }
 }
+
+/* ==========================================================================
+   PORTFOLIO 3D INFINITE ELLIPTICAL CAROUSEL (Laptop & Tablet ONLY)
+   Strictly disabled on mobile (<= 768px) to preserve existing mobile design.
+   ========================================================================== */
+.portfolio-3d-hero-section {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    /* Reduce excessive gap beneath fixed navbar on Portfolio page only */
+    main:has(.portfolio-3d-hero-section) {
+        padding-top: 76px !important;
+    }
+
+    /* Hide duplicated Portfolio heading, quote, filters & Chapter 01 label on laptop/tablet ONLY */
+    .portfolio-3d-hero-section + section {
+        padding-top: 14px !important;
+    }
+
+    .portfolio-3d-hero-section + section > header {
+        display: none !important;
+    }
+
+    .portfolio-3d-hero-section + section .portfolio-grid-compact > .col-12:first-child {
+        display: none !important;
+    }
+
+    /* Ensure the first gallery row is immediately visible above the fold on laptop/tablet */
+    .portfolio-3d-hero-section + section .portfolio-grid-compact > .editorial-card:nth-child(-n+5) {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .portfolio-3d-hero-section {
+        display: block;
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: clamp(8px, 1.4vh, 18px) 0 clamp(8px, 1.2vh, 14px);
+        background: radial-gradient(ellipse 75% 65% at 50% 42%, #ffffff 0%, #f7f7f5 58%, #ffffff 100%);
+    }
+
+    .p3d-stage-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 1680px;
+        margin: 0 auto;
+        height: clamp(355px, 44vh, 475px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Oversized Luxury Serif Background Typography */
+    .p3d-bg-word {
+        position: absolute;
+        top: clamp(2px, 0.8vh, 14px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(5.2rem, 11.4vw, 13.2rem);
+        line-height: 0.86;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+        background: linear-gradient(180deg, rgba(112, 112, 112, 0.36) 0%, rgba(165, 165, 165, 0.14) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    /* Delicate Curved Elliptical Guide Line & Stars */
+    .p3d-orbit-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 120;
+        pointer-events: none;
+    }
+
+    .p3d-orbit-path {
+        stroke: rgba(120, 120, 120, 0.28);
+        stroke-width: 1;
+    }
+
+    .p3d-orbit-star {
+        fill: #1f1f1f;
+        opacity: 0.9;
+    }
+
+    /* 3D Perspective Stage */
+    .p3d-viewport {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        perspective: 1450px;
+        perspective-origin: 50% 48%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .p3d-viewport:active {
+        cursor: grabbing;
+    }
+
+    .p3d-track {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Individual 9:16 Portrait Card — sized so carousel fits ~55-65% of viewport height */
+    .p3d-card {
+        position: absolute;
+        top: 52%;
+        left: 50%;
+        width: clamp(148px, 20.5vh, 208px);
+        aspect-ratio: 9 / 16;
+        margin: 0;
+        border: 0;
+        transform-origin: center center;
+        will-change: transform, opacity;
+        pointer-events: auto;
+        cursor: pointer;
+        backface-visibility: hidden;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .p3d-card-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px !important;
+        overflow: hidden;
+        background: #eaeae8;
+        box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.16),
+            0 6px 14px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p3d-card.is-center .p3d-card-frame {
+        box-shadow:
+            0 26px 52px rgba(0, 0, 0, 0.22),
+            0 8px 20px rgba(0, 0, 0, 0.10);
+    }
+
+    .p3d-card-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    /* Subtle Floor Reflection (Cross-Browser: Chrome, Safari, Edge, Firefox) */
+    .p3d-card-reflection {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        width: 100%;
+        height: 14%;
+        border-radius: 10px !important;
+        background-size: cover;
+        background-position: center bottom;
+        transform: scaleY(-1);
+        opacity: 0.13;
+        filter: blur(1.2px);
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 78%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 78%);
+    }
+
+    /* Subtle ambient floor shadow beneath card */
+    .p3d-card::after {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: -10px;
+        height: 18px;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 72%);
+        pointer-events: none;
+        filter: blur(4px);
+    }
+
+    /* Floating Previous / Next Arrow Controls */
+    .p3d-arrow {
+        position: absolute;
+        top: 52%;
+        transform: translateY(-50%);
+        z-index: 160;
+        width: 44px;
+        height: 44px;
+        border-radius: 50% !important;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+        color: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .p3d-arrow:hover {
+        background: #ffffff;
+        transform: translateY(-50%) scale(1.06);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .p3d-arrow:active {
+        transform: translateY(-50%) scale(0.97);
+    }
+
+    .p3d-arrow-prev {
+        left: clamp(18px, 3.2vw, 48px);
+    }
+
+    .p3d-arrow-next {
+        right: clamp(18px, 3.2vw, 48px);
+    }
+
+    /* Minimal Slide Indicators */
+    .p3d-dots {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: clamp(18px, 2.5vh, 30px) auto clamp(10px, 1.5vh, 16px);
+    }
+
+    .p3d-dot {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: 0;
+        border-radius: 50% !important;
+        background: rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .p3d-dot.is-active {
+        background: #1a1a1a;
+        transform: scale(1.3);
+    }
+
+    /* Decorative Horizontal Divider Below Carousel */
+    .p3d-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto 4px;
+        padding: 0 40px;
+        box-sizing: border-box;
+    }
+
+    .p3d-divider-line {
+        flex: 1 1 auto;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.04) 100%);
+    }
+
+    .p3d-divider-text {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        white-space: nowrap;
+    }
+
+    .p3d-divider-star {
+        color: #1f1f1f;
+        flex: 0 0 auto;
+    }
+}
+
+/* Tablet Refinements (769px – 1024px): ~3 cards visible, zero horizontal overflow */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .portfolio-3d-hero-section {
+        padding: 16px 0 12px;
+    }
+
+    .p3d-stage-wrap {
+        height: 390px;
+    }
+
+    .p3d-bg-word {
+        font-size: clamp(4.8rem, 12.6vw, 8.2rem);
+        top: 10px;
+    }
+
+    .p3d-viewport {
+        perspective: 1150px;
+    }
+
+    .p3d-card {
+        width: clamp(156px, 20vw, 186px);
+    }
+
+    .p3d-dots {
+        margin: 24px auto 16px;
+    }
+
+    .p3d-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .p3d-arrow-prev {
+        left: 16px;
+    }
+
+    .p3d-arrow-next {
+        right: 16px;
+    }
+
+    .p3d-divider {
+        gap: 12px;
+        padding: 0 28px;
+    }
+
+    .p3d-divider-text {
+        font-size: 0.64rem;
+        letter-spacing: 0.22em;
+    }
+}
+
+/* ==========================================================================
+   MOBILE-ONLY PORTFOLIO EDITORIAL HERO & 3-CARD CAROUSEL (<= 768px ONLY)
+   Strictly hidden on tablet & desktop (>= 769px) — zero cascade upward.
+   ========================================================================== */
+.portfolio-mobile-hero-section {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Seamless warm ivory canvas right below fixed navbar */
+    main:has(.portfolio-mobile-hero-section) {
+        padding-top: 72px !important;
+        background: #ffffff;
+    }
+
+    /* Hide old mobile header/filters below the new mobile hero */
+    .portfolio-mobile-hero-section ~ section > header {
+        display: none !important;
+    }
+
+    .portfolio-mobile-hero-section ~ section {
+        padding-top: 16px !important;
+    }
+
+    /* Ensure first gallery row below mobile showcase renders crisply */
+    .portfolio-mobile-hero-section ~ section .portfolio-grid-compact > .editorial-card:nth-child(-n+6) {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .portfolio-mobile-hero-section {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(180deg, #f7f2eb 0%, #fcf9f4 64%, #ffffff 100%);
+    }
+
+    .pmob-hero-canvas {
+        position: relative;
+        width: 100%;
+        min-height: 392px;
+        padding: 20px 0 0 22px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+    }
+
+    /* Flowing translucent silk SVG waves behind text & bottom of arch */
+    .pmob-silk-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* Left editorial copy column */
+    .pmob-hero-copy {
+        position: relative;
+        z-index: 4;
+        width: 52%;
+        padding-top: 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pmob-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 88%;
+        font-family: var(--font-sans);
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        color: #36322c;
+        margin-bottom: 16px;
+    }
+
+    .pmob-eyebrow-line {
+        flex: 1 1 auto;
+        height: 1px;
+        background: rgba(54, 50, 44, 0.35);
+    }
+
+    .pmob-quote {
+        margin: 0 0 14px;
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(1.5rem, 6.7vw, 1.92rem);
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        color: #1c1916;
+        white-space: nowrap;
+        text-shadow: 0 1px 14px rgba(251, 248, 243, 0.9);
+    }
+
+    .pmob-quote-accent {
+        font-style: italic;
+        color: #6b633f;
+    }
+
+    .pmob-quote-author {
+        margin: 0 0 22px;
+        font-family: var(--font-sans);
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: #3e3932;
+        text-transform: uppercase;
+    }
+
+    .pmob-hero-ornament {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin-left: 2px;
+        color: #1f1c18;
+    }
+
+    .pmob-ornament-line {
+        display: block;
+        width: 1px;
+        height: 36px;
+        background: rgba(31, 28, 24, 0.48);
+    }
+
+    /* Right arched portrait column */
+    .pmob-arch-wrap {
+        position: absolute;
+        top: 6px;
+        right: -12px;
+        bottom: 0;
+        width: 50%;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .pmob-arch-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px 999px 0 0 !important;
+        overflow: hidden;
+        background: #e9e2d6;
+    }
+
+    .pmob-arch-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    /* Soft bottom fade melting portrait into ivory waves */
+    .pmob-arch-fade {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 40%;
+        background: linear-gradient(to top, #ffffff 0%, rgba(252, 249, 244, 0.78) 30%, rgba(252, 249, 244, 0) 100%);
+        pointer-events: none;
+    }
+
+    .pmob-hero-canvas::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 42px;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    /* Top decorative divider */
+    .pmob-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 16px 20px 18px;
+        box-sizing: border-box;
+    }
+
+    .pmob-divider-line {
+        flex: 1 1 auto;
+        height: 1px;
+        background: rgba(60, 54, 46, 0.25);
+    }
+
+    .pmob-divider-text {
+        font-family: var(--font-sans);
+        font-size: 0.56rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        color: #2f2a24;
+        white-space: nowrap;
+    }
+
+    .pmob-divider-star {
+        color: #1c1916;
+        flex: 0 0 auto;
+    }
+
+    /* 3-card horizontal mobile carousel strip */
+    .pmob-carousel-wrap {
+        position: relative;
+        width: 100%;
+        padding: 0 26px;
+        box-sizing: border-box;
+    }
+
+    .pmob-carousel-viewport {
+        width: 100%;
+        overflow: hidden;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .pmob-carousel-track {
+        display: flex;
+        gap: 7px;
+        will-change: transform;
+    }
+
+    .pmob-slide {
+        flex: 0 0 calc((100% - 14px) / 3);
+        aspect-ratio: 3 / 4.3;
+        overflow: hidden;
+        background: #ece7df;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .pmob-slide img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+        -webkit-user-drag: none;
+    }
+
+    /* Floating circular arrow buttons */
+    .pmob-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 6;
+        width: 34px;
+        height: 34px;
+        border-radius: 50% !important;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        color: #1d1a16;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .pmob-arrow:active {
+        transform: translateY(-50%) scale(0.94);
+    }
+
+    .pmob-arrow-prev {
+        left: 7px;
+    }
+
+    .pmob-arrow-next {
+        right: 7px;
+    }
+
+    /* Delicate bottom divider with olive-gold star */
+    .pmob-bottom-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px 66px 10px;
+    }
+
+    .pmob-bottom-line {
+        flex: 1 1 auto;
+        height: 1px;
+        background: rgba(90, 82, 58, 0.3);
+    }
+
+    .pmob-bottom-star {
+        color: #6b633f;
+        flex: 0 0 auto;
+    }
+}
