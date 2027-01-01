@@ -272,7 +272,7 @@ function initPreloader() {
     const fadeOutPreloader = () => {
         setTimeout(() => {
             preloader.classList.add("fade-out");
-        }, 150); // Brief grace period for smooth monogram reveal
+        }, 80); // Snappy grace period for smooth monogram reveal
     };
 
     if (document.readyState === "interactive" || document.readyState === "complete") {
